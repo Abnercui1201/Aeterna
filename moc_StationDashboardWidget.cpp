@@ -22,8 +22,8 @@ QT_BEGIN_MOC_NAMESPACE
 QT_WARNING_PUSH
 QT_WARNING_DISABLE_DEPRECATED
 struct qt_meta_stringdata_StationDashboardWidget_t {
-    QByteArrayData data[1];
-    char stringdata0[23];
+    QByteArrayData data[17];
+    char stringdata0[247];
 };
 #define QT_MOC_LITERAL(idx, ofs, len) \
     Q_STATIC_BYTE_ARRAY_DATA_HEADER_INITIALIZER_WITH_OFFSET(len, \
@@ -32,10 +32,32 @@ struct qt_meta_stringdata_StationDashboardWidget_t {
     )
 static const qt_meta_stringdata_StationDashboardWidget_t qt_meta_stringdata_StationDashboardWidget = {
     {
-QT_MOC_LITERAL(0, 0, 22) // "StationDashboardWidget"
+QT_MOC_LITERAL(0, 0, 22), // "StationDashboardWidget"
+QT_MOC_LITERAL(1, 23, 14), // "startRequested"
+QT_MOC_LITERAL(2, 38, 0), // ""
+QT_MOC_LITERAL(3, 39, 13), // "stopRequested"
+QT_MOC_LITERAL(4, 53, 14), // "abortRequested"
+QT_MOC_LITERAL(5, 68, 14), // "resetRequested"
+QT_MOC_LITERAL(6, 83, 19), // "clearAlarmRequested"
+QT_MOC_LITERAL(7, 103, 17), // "paramValueChanged"
+QT_MOC_LITERAL(8, 121, 9), // "paramName"
+QT_MOC_LITERAL(9, 131, 5), // "value"
+QT_MOC_LITERAL(10, 137, 10), // "updateView"
+QT_MOC_LITERAL(11, 148, 14), // "onStartClicked"
+QT_MOC_LITERAL(12, 163, 13), // "onStopClicked"
+QT_MOC_LITERAL(13, 177, 14), // "onAbortClicked"
+QT_MOC_LITERAL(14, 192, 14), // "onResetClicked"
+QT_MOC_LITERAL(15, 207, 19), // "onClearAlarmClicked"
+QT_MOC_LITERAL(16, 227, 19) // "onParamValueChanged"
 
     },
-    "StationDashboardWidget"
+    "StationDashboardWidget\0startRequested\0"
+    "\0stopRequested\0abortRequested\0"
+    "resetRequested\0clearAlarmRequested\0"
+    "paramValueChanged\0paramName\0value\0"
+    "updateView\0onStartClicked\0onStopClicked\0"
+    "onAbortClicked\0onResetClicked\0"
+    "onClearAlarmClicked\0onParamValueChanged"
 };
 #undef QT_MOC_LITERAL
 
@@ -45,26 +67,120 @@ static const uint qt_meta_data_StationDashboardWidget[] = {
        8,       // revision
        0,       // classname
        0,    0, // classinfo
-       0,    0, // methods
+      13,   14, // methods
        0,    0, // properties
        0,    0, // enums/sets
        0,    0, // constructors
        0,       // flags
-       0,       // signalCount
+       6,       // signalCount
+
+ // signals: name, argc, parameters, tag, flags
+       1,    0,   79,    2, 0x06 /* Public */,
+       3,    0,   80,    2, 0x06 /* Public */,
+       4,    0,   81,    2, 0x06 /* Public */,
+       5,    0,   82,    2, 0x06 /* Public */,
+       6,    0,   83,    2, 0x06 /* Public */,
+       7,    2,   84,    2, 0x06 /* Public */,
+
+ // slots: name, argc, parameters, tag, flags
+      10,    0,   89,    2, 0x0a /* Public */,
+      11,    0,   90,    2, 0x08 /* Private */,
+      12,    0,   91,    2, 0x08 /* Private */,
+      13,    0,   92,    2, 0x08 /* Private */,
+      14,    0,   93,    2, 0x08 /* Private */,
+      15,    0,   94,    2, 0x08 /* Private */,
+      16,    2,   95,    2, 0x08 /* Private */,
+
+ // signals: parameters
+    QMetaType::Void,
+    QMetaType::Void,
+    QMetaType::Void,
+    QMetaType::Void,
+    QMetaType::Void,
+    QMetaType::Void, QMetaType::QString, QMetaType::QVariant,    8,    9,
+
+ // slots: parameters
+    QMetaType::Void,
+    QMetaType::Void,
+    QMetaType::Void,
+    QMetaType::Void,
+    QMetaType::Void,
+    QMetaType::Void,
+    QMetaType::Void, QMetaType::QString, QMetaType::QString,    8,    9,
 
        0        // eod
 };
 
 void StationDashboardWidget::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, void **_a)
 {
-    Q_UNUSED(_o);
-    Q_UNUSED(_id);
-    Q_UNUSED(_c);
-    Q_UNUSED(_a);
+    if (_c == QMetaObject::InvokeMetaMethod) {
+        auto *_t = static_cast<StationDashboardWidget *>(_o);
+        Q_UNUSED(_t)
+        switch (_id) {
+        case 0: _t->startRequested(); break;
+        case 1: _t->stopRequested(); break;
+        case 2: _t->abortRequested(); break;
+        case 3: _t->resetRequested(); break;
+        case 4: _t->clearAlarmRequested(); break;
+        case 5: _t->paramValueChanged((*reinterpret_cast< const QString(*)>(_a[1])),(*reinterpret_cast< const QVariant(*)>(_a[2]))); break;
+        case 6: _t->updateView(); break;
+        case 7: _t->onStartClicked(); break;
+        case 8: _t->onStopClicked(); break;
+        case 9: _t->onAbortClicked(); break;
+        case 10: _t->onResetClicked(); break;
+        case 11: _t->onClearAlarmClicked(); break;
+        case 12: _t->onParamValueChanged((*reinterpret_cast< const QString(*)>(_a[1])),(*reinterpret_cast< const QString(*)>(_a[2]))); break;
+        default: ;
+        }
+    } else if (_c == QMetaObject::IndexOfMethod) {
+        int *result = reinterpret_cast<int *>(_a[0]);
+        {
+            using _t = void (StationDashboardWidget::*)();
+            if (*reinterpret_cast<_t *>(_a[1]) == static_cast<_t>(&StationDashboardWidget::startRequested)) {
+                *result = 0;
+                return;
+            }
+        }
+        {
+            using _t = void (StationDashboardWidget::*)();
+            if (*reinterpret_cast<_t *>(_a[1]) == static_cast<_t>(&StationDashboardWidget::stopRequested)) {
+                *result = 1;
+                return;
+            }
+        }
+        {
+            using _t = void (StationDashboardWidget::*)();
+            if (*reinterpret_cast<_t *>(_a[1]) == static_cast<_t>(&StationDashboardWidget::abortRequested)) {
+                *result = 2;
+                return;
+            }
+        }
+        {
+            using _t = void (StationDashboardWidget::*)();
+            if (*reinterpret_cast<_t *>(_a[1]) == static_cast<_t>(&StationDashboardWidget::resetRequested)) {
+                *result = 3;
+                return;
+            }
+        }
+        {
+            using _t = void (StationDashboardWidget::*)();
+            if (*reinterpret_cast<_t *>(_a[1]) == static_cast<_t>(&StationDashboardWidget::clearAlarmRequested)) {
+                *result = 4;
+                return;
+            }
+        }
+        {
+            using _t = void (StationDashboardWidget::*)(const QString & , const QVariant & );
+            if (*reinterpret_cast<_t *>(_a[1]) == static_cast<_t>(&StationDashboardWidget::paramValueChanged)) {
+                *result = 5;
+                return;
+            }
+        }
+    }
 }
 
 QT_INIT_METAOBJECT const QMetaObject StationDashboardWidget::staticMetaObject = { {
-    QMetaObject::SuperData::link<QWidget::staticMetaObject>(),
+    QMetaObject::SuperData::link<BaseView::staticMetaObject>(),
     qt_meta_stringdata_StationDashboardWidget.data,
     qt_meta_data_StationDashboardWidget,
     qt_static_metacall,
@@ -83,13 +199,61 @@ void *StationDashboardWidget::qt_metacast(const char *_clname)
     if (!_clname) return nullptr;
     if (!strcmp(_clname, qt_meta_stringdata_StationDashboardWidget.stringdata0))
         return static_cast<void*>(this);
-    return QWidget::qt_metacast(_clname);
+    return BaseView::qt_metacast(_clname);
 }
 
 int StationDashboardWidget::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
 {
-    _id = QWidget::qt_metacall(_c, _id, _a);
+    _id = BaseView::qt_metacall(_c, _id, _a);
+    if (_id < 0)
+        return _id;
+    if (_c == QMetaObject::InvokeMetaMethod) {
+        if (_id < 13)
+            qt_static_metacall(this, _c, _id, _a);
+        _id -= 13;
+    } else if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
+        if (_id < 13)
+            *reinterpret_cast<int*>(_a[0]) = -1;
+        _id -= 13;
+    }
     return _id;
+}
+
+// SIGNAL 0
+void StationDashboardWidget::startRequested()
+{
+    QMetaObject::activate(this, &staticMetaObject, 0, nullptr);
+}
+
+// SIGNAL 1
+void StationDashboardWidget::stopRequested()
+{
+    QMetaObject::activate(this, &staticMetaObject, 1, nullptr);
+}
+
+// SIGNAL 2
+void StationDashboardWidget::abortRequested()
+{
+    QMetaObject::activate(this, &staticMetaObject, 2, nullptr);
+}
+
+// SIGNAL 3
+void StationDashboardWidget::resetRequested()
+{
+    QMetaObject::activate(this, &staticMetaObject, 3, nullptr);
+}
+
+// SIGNAL 4
+void StationDashboardWidget::clearAlarmRequested()
+{
+    QMetaObject::activate(this, &staticMetaObject, 4, nullptr);
+}
+
+// SIGNAL 5
+void StationDashboardWidget::paramValueChanged(const QString & _t1, const QVariant & _t2)
+{
+    void *_a[] = { nullptr, const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t1))), const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t2))) };
+    QMetaObject::activate(this, &staticMetaObject, 5, _a);
 }
 QT_WARNING_POP
 QT_END_MOC_NAMESPACE

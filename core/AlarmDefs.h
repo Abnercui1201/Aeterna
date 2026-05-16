@@ -5,11 +5,29 @@
 #include <cstdint>
 
 enum class AlarmLevel {
-    Notice      = 0,
-    Warning     = 1,
-    AlarmNoStop = 2,
-    AlarmStop   = 3,
+    Notice      = 0,  // 普通报警：仅提示，不影响运行
+    Warning     = 1,  // 警告：需要关注，但可继续
+    AlarmNoStop = 2,  // 严重报警：需要停止当前工位，进入 Resetting 状态
+    AlarmStop   = 3,  // 致命报警：系统级急停，需要全面复位
 };
+
+// 报警恢复策略
+enum class AlarmRecoveryStrategy {
+    AutoClear = 0,    // 自动清除（普通报警）
+    ManualClear = 1,  // 手动清除（警告）
+    Resetting = 2,    // 需要工位复位（严重报警）
+    SystemReset = 3,  // 需要系统级复位（致命报警）
+};
+
+inline AlarmRecoveryStrategy getRecoveryStrategyForLevel(AlarmLevel level) {
+    switch (level) {
+        case AlarmLevel::Notice:      return AlarmRecoveryStrategy::AutoClear;
+        case AlarmLevel::Warning:     return AlarmRecoveryStrategy::ManualClear;
+        case AlarmLevel::AlarmNoStop: return AlarmRecoveryStrategy::Resetting;
+        case AlarmLevel::AlarmStop:   return AlarmRecoveryStrategy::SystemReset;
+        default:                      return AlarmRecoveryStrategy::ManualClear;
+    }
+}
 
 enum class AlarmState {
     Active       = 0,

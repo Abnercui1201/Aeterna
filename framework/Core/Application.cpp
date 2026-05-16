@@ -3,6 +3,13 @@
 #include "ConfigManager.h"
 #include "ThreadManager.h"
 #include "DataFlowManager.h"
+#include "core/ServiceBus.h"
+#include "core/StationGroupExecutor.h"
+#include "core/SystemStateManager.h"
+#include "core/PluginManager.h"
+#include "core/SimulationEngine.h"
+#include "core/MotionHandlerBridge.h"
+#include "core/CommandRouter.h"
 #include <QDebug>
 #include <QDir>
 #include <QStandardPaths>
@@ -58,9 +65,9 @@ bool Application::init(const QString& configFile)
             return false;
         }
         
-        // 初始化UI组件
-        if (!initUIComponents()) {
-            qCritical() << "Failed to initialize UI components";
+        // 初始化引擎组件
+        if (!initEngineComponents()) {
+            qCritical() << "Failed to initialize engine components";
             return false;
         }
         
@@ -69,6 +76,9 @@ bool Application::init(const QString& configFile)
             qCritical() << "Failed to initialize data flow components";
             return false;
         }
+        
+        // 注册所有服务到 ServiceBus
+        registerServices();
         
         m_initialized = true;
         emit initialized();
@@ -160,6 +170,31 @@ bool Application::initCoreComponents()
     return true;
 }
 
+bool Application::initEngineComponents()
+{
+    qDebug() << "Initializing engine components...";
+    
+    // 创建插件管理器
+    m_pluginManager = &PluginManager::instance();
+    
+    // 创建仿真引擎
+    m_simEngine = new SimulationEngine();
+    
+    // 创建工位执行器
+    m_stationGroupExecutor = new StationGroupExecutor();
+    
+    // 创建运动处理器桥接
+    m_motionBridge = new MotionHandlerBridge(m_simEngine, m_stationGroupExecutor->alarmManager());
+    
+    // 创建命令路由器
+    m_commandRouter = new CommandRouter();
+    m_commandRouter->setSystemStateManager(&SystemStateManager::instance());
+    m_commandRouter->setStationGroupExecutor(m_stationGroupExecutor);
+    
+    qDebug() << "Engine components initialized successfully";
+    return true;
+}
+
 bool Application::initUIComponents()
 {
     qDebug() << "Initializing UI components...";
@@ -184,4 +219,27 @@ bool Application::initDataFlowComponents()
     
     qDebug() << "Data flow components initialized successfully";
     return true;
+}
+
+void Application::registerServices()
+{
+    qDebug() << "Registering services to ServiceBus...";
+    
+    auto& bus = ServiceBus::instance();
+    
+    // 注册核心服务
+    bus.registerService("SystemStateManager", &SystemStateManager::instance());
+    bus.registerService("StationGroupExecutor", m_stationGroupExecutor);
+    bus.registerService("SimulationEngine", m_simEngine);
+    bus.registerService("PluginManager", m_pluginManager);
+    bus.registerService("MotionHandlerBridge", m_motionBridge);
+    bus.registerService("CommandRouter", m_commandRouter);
+    
+    // 连接报警传播链
+    connect(m_stationGroupExecutor, &StationGroupExecutor::alarmRaised,
+            &SystemStateManager::instance(), &SystemStateManager::onStationAlarm);
+    connect(m_stationGroupExecutor, &StationGroupExecutor::alarmCleared,
+            &SystemStateManager::instance(), &SystemStateManager::onStationAlarmCleared);
+    
+    qDebug() << "Services registered successfully";
 }

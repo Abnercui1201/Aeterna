@@ -54,14 +54,20 @@ SOURCES += \
     core/TaskEngine.cpp \
     core/TriggerManager.cpp \
     core/TaskEngineService.cpp \
+    core/CommandRouter.cpp \
     framework/MVC/BaseController.cpp \
     framework/MVC/BaseModel.cpp \
     framework/MVC/BaseView.cpp \
+    framework/MVC/StationModel.cpp \
+    framework/MVC/StationController.cpp \
     ui/OscilloscopeWidget.cpp \
     ui/StepQueueWidget.cpp \
     ui/StatusManagerWidget.cpp \
     ui/DebugTerminal.cpp \
     ui/FlowEditorWidget.cpp \
+    ui/StationTreeWidget.cpp \
+    ui/MultiStationFlowEditor.cpp \
+    ui/StationDashboardWidget.cpp \
     ui/models/FlowBaseNodeModel.cpp \
     ui/models/MoveAbsNodeModel.cpp \
     ui/models/MoveRelNodeModel.cpp \
@@ -104,10 +110,12 @@ HEADERS += \
     util/LogLevel.h \
     framework/Core/Application.h \
     framework/Core/ThreadManager.h \
-    framework/MVC/MVCManager.h \
     framework/MVC/BaseController.h \
     framework/MVC/BaseModel.h \
     framework/MVC/BaseView.h \
+    framework/MVC/StationModel.h \
+    framework/MVC/StationController.h \
+    framework/MVC/MVCManager.h \
     shared/IMotionEngine.h \
     shared/IStepSequence.h \
     core/ServiceBus.h \
@@ -141,11 +149,15 @@ HEADERS += \
     core/TaskEngine.h \
     core/TriggerManager.h \
     core/TaskEngineService.h \
+    core/CommandRouter.h \
     ui/OscilloscopeWidget.h \
     ui/StepQueueWidget.h \
     ui/StatusManagerWidget.h \
     ui/DebugTerminal.h \
     ui/FlowEditorWidget.h \
+    ui/StationTreeWidget.h \
+    ui/MultiStationFlowEditor.h \
+    ui/StationDashboardWidget.h \
     ui/models/FlowTaskData.h \
     ui/models/FlowBaseNodeModel.h \
     ui/models/MoveAbsNodeModel.h \
@@ -167,7 +179,6 @@ HEADERS += \
     ui/FlowNodeItem.h \
     ui/AlarmPanelWidget.h \
     ui/RecipeEditorWidget.h \
-    ui/StationDashboardWidget.h \
     ui/StationConfigDialog.h \
     ui/RunControlPanel.h \
     framework/Core/LogManager.h \

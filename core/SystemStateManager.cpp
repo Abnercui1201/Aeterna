@@ -8,6 +8,33 @@ SystemStateManager::SystemStateManager(QObject* parent)
     m_stateMachine.transition(PackMLCommand::Enable);
 }
 
+void SystemStateManager::onStationAlarm(const QString& stationName, int code, const QString& message, AlarmLevel level)
+{
+    handleStationAlarm(stationName, code, message, level);
+}
+
+void SystemStateManager::onStationAlarmCleared(const QString& stationName, int code)
+{
+    handleStationAlarmCleared(stationName, code);
+}
+
+void SystemStateManager::handleStationAlarm(const QString& stationName, int code, const QString& message, AlarmLevel level)
+{
+    emit alarmPropagationReceived(stationName, code, message, level);
+    emit systemAlarmRaised(stationName, code, message, level);
+    
+    if (level == AlarmLevel::AlarmStop) {
+        m_stateMachine.transition(PackMLCommand::Abort);
+    } else if (level == AlarmLevel::AlarmNoStop) {
+        m_stateMachine.transition(PackMLCommand::Stop);
+    }
+}
+
+void SystemStateManager::handleStationAlarmCleared(const QString& stationName, int code)
+{
+    emit systemAlarmCleared(stationName, code);
+}
+
 void SystemStateManager::setMode(SystemMode mode) {
     QMutexLocker locker(&m_mutex);
     if (m_currentMode != mode) {

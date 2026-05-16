@@ -28,6 +28,7 @@ struct StationParamDef {
     QString defaultValue;
     QString unit;
     QString description;
+    QString group;  // 参数分组，用于 UI 显示
 };
 
 struct StationAxisDef {

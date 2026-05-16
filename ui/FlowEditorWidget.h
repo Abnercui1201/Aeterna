@@ -29,6 +29,10 @@ class FlowView;
 class DataModelRegistry;
 }
 
+class StationGroupExecutor;
+class FlowCompiler;
+class CompiledFlow;
+
 // 单个工位的流程编辑面板
 class StationFlowPanel : public QWidget {
     Q_OBJECT
@@ -76,10 +80,19 @@ public:
     void removeStation(const QString& stationName);
     QStringList stationNames() const;
 
+    // 编译和运行
+    void setStationGroupExecutor(StationGroupExecutor* executor);
+    bool compileAndRun();
+    bool compileAll();
+
 signals:
     void flowGraphChanged();
     void stationAdded(const QString& stationName);
     void stationRemoved(const QString& stationName);
+    void compilationStarted();
+    void compilationFinished(bool success, const QString& message);
+    void executionStarted();
+    void executionStopped();
 
 private slots:
     void onStationChanged(int index);
@@ -88,11 +101,22 @@ private slots:
 
 private:
     void setupUI();
+    void setupToolbar();
+    void connectSignals();
 
     std::shared_ptr<QtNodes::DataModelRegistry> m_registry;
     QTabWidget* m_stationTabs = nullptr;
     QPushButton* m_btnAddStation = nullptr;
     QMap<QString, StationFlowPanel*> m_stationPanels;
+    
+    // 工具栏按钮
+    QPushButton* m_btnCompile = nullptr;
+    QPushButton* m_btnRun = nullptr;
+    QPushButton* m_btnStop = nullptr;
+    
+    // 编译和运行状态
+    StationGroupExecutor* m_executor = nullptr;
+    bool m_isRunning = false;
 };
 
 #endif // FLOWEDITORWIDGET_H

@@ -22,8 +22,8 @@ QT_BEGIN_MOC_NAMESPACE
 QT_WARNING_PUSH
 QT_WARNING_DISABLE_DEPRECATED
 struct qt_meta_stringdata_FlowExecutor_t {
-    QByteArrayData data[14];
-    char stringdata0[163];
+    QByteArrayData data[19];
+    char stringdata0[202];
 };
 #define QT_MOC_LITERAL(idx, ofs, len) \
     Q_STATIC_BYTE_ARRAY_DATA_HEADER_INITIALIZER_WITH_OFFSET(len, \
@@ -45,14 +45,20 @@ QT_MOC_LITERAL(9, 102, 13), // "flowCompleted"
 QT_MOC_LITERAL(10, 116, 7), // "success"
 QT_MOC_LITERAL(11, 124, 5), // "error"
 QT_MOC_LITERAL(12, 130, 15), // "executionPaused"
-QT_MOC_LITERAL(13, 146, 16) // "executionResumed"
+QT_MOC_LITERAL(13, 146, 16), // "executionResumed"
+QT_MOC_LITERAL(14, 163, 11), // "alarmRaised"
+QT_MOC_LITERAL(15, 175, 4), // "code"
+QT_MOC_LITERAL(16, 180, 7), // "station"
+QT_MOC_LITERAL(17, 188, 7), // "message"
+QT_MOC_LITERAL(18, 196, 5) // "level"
 
     },
     "FlowExecutor\0stepStarted\0\0stepIndex\0"
     "stepName\0stepCompleted\0flowProgressChanged\0"
     "currentStep\0totalSteps\0flowCompleted\0"
     "success\0error\0executionPaused\0"
-    "executionResumed"
+    "executionResumed\0alarmRaised\0code\0"
+    "station\0message\0level"
 };
 #undef QT_MOC_LITERAL
 
@@ -62,20 +68,21 @@ static const uint qt_meta_data_FlowExecutor[] = {
        8,       // revision
        0,       // classname
        0,    0, // classinfo
-       6,   14, // methods
+       7,   14, // methods
        0,    0, // properties
        0,    0, // enums/sets
        0,    0, // constructors
        0,       // flags
-       6,       // signalCount
+       7,       // signalCount
 
  // signals: name, argc, parameters, tag, flags
-       1,    2,   44,    2, 0x06 /* Public */,
-       5,    2,   49,    2, 0x06 /* Public */,
-       6,    2,   54,    2, 0x06 /* Public */,
-       9,    2,   59,    2, 0x06 /* Public */,
-      12,    0,   64,    2, 0x06 /* Public */,
-      13,    0,   65,    2, 0x06 /* Public */,
+       1,    2,   49,    2, 0x06 /* Public */,
+       5,    2,   54,    2, 0x06 /* Public */,
+       6,    2,   59,    2, 0x06 /* Public */,
+       9,    2,   64,    2, 0x06 /* Public */,
+      12,    0,   69,    2, 0x06 /* Public */,
+      13,    0,   70,    2, 0x06 /* Public */,
+      14,    4,   71,    2, 0x06 /* Public */,
 
  // signals: parameters
     QMetaType::Void, QMetaType::Int, QMetaType::QString,    3,    4,
@@ -84,6 +91,7 @@ static const uint qt_meta_data_FlowExecutor[] = {
     QMetaType::Void, QMetaType::Bool, QMetaType::QString,   10,   11,
     QMetaType::Void,
     QMetaType::Void,
+    QMetaType::Void, QMetaType::Int, QMetaType::QString, QMetaType::QString, QMetaType::Int,   15,   16,   17,   18,
 
        0        // eod
 };
@@ -100,6 +108,7 @@ void FlowExecutor::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id
         case 3: _t->flowCompleted((*reinterpret_cast< bool(*)>(_a[1])),(*reinterpret_cast< const QString(*)>(_a[2]))); break;
         case 4: _t->executionPaused(); break;
         case 5: _t->executionResumed(); break;
+        case 6: _t->alarmRaised((*reinterpret_cast< int(*)>(_a[1])),(*reinterpret_cast< const QString(*)>(_a[2])),(*reinterpret_cast< const QString(*)>(_a[3])),(*reinterpret_cast< int(*)>(_a[4]))); break;
         default: ;
         }
     } else if (_c == QMetaObject::IndexOfMethod) {
@@ -146,6 +155,13 @@ void FlowExecutor::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id
                 return;
             }
         }
+        {
+            using _t = void (FlowExecutor::*)(int , const QString & , const QString & , int );
+            if (*reinterpret_cast<_t *>(_a[1]) == static_cast<_t>(&FlowExecutor::alarmRaised)) {
+                *result = 6;
+                return;
+            }
+        }
     }
 }
 
@@ -178,13 +194,13 @@ int FlowExecutor::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 6)
+        if (_id < 7)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 6;
+        _id -= 7;
     } else if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 6)
+        if (_id < 7)
             *reinterpret_cast<int*>(_a[0]) = -1;
-        _id -= 6;
+        _id -= 7;
     }
     return _id;
 }
@@ -227,6 +243,13 @@ void FlowExecutor::executionPaused()
 void FlowExecutor::executionResumed()
 {
     QMetaObject::activate(this, &staticMetaObject, 5, nullptr);
+}
+
+// SIGNAL 6
+void FlowExecutor::alarmRaised(int _t1, const QString & _t2, const QString & _t3, int _t4)
+{
+    void *_a[] = { nullptr, const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t1))), const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t2))), const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t3))), const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t4))) };
+    QMetaObject::activate(this, &staticMetaObject, 6, _a);
 }
 QT_WARNING_POP
 QT_END_MOC_NAMESPACE

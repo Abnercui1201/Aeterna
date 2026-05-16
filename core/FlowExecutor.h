@@ -11,7 +11,6 @@
 #include "core/FlowCompiler.h"
 #include "core/FlowGraph.h"
 #include "core/PackMLStateMachine.h"
-#include "core/StationStateManager.h"
 #include "core/SPSCRingBuffer.h"
 
 struct FlowExecutionStatus {
@@ -42,8 +41,7 @@ public:
     void setWaitHandler(WaitConditionHandler handler) { m_waitHandler = handler; }
     void setIOHandler(IOHandler handler) { m_ioHandler = handler; }
     void setCompletedHandler(FlowCompletedHandler handler) { m_completedHandler = handler; }
-
-    void setStationManager(StationStateManager* mgr) { m_stationMgr = mgr; }
+    void setStationName(const QString& name) { m_stationName = name; }
 
     bool loadFlow(const CompiledFlow& flow) {
         QMutexLocker locker(&m_mutex);
@@ -62,10 +60,6 @@ public:
         if (m_running.load()) return false;
         if (m_compiledFlow.steps.isEmpty()) return false;
 
-        if (m_stationMgr) {
-            m_stationMgr->sendCommand(PackMLCommand::Start);
-        }
-
         m_running.store(true);
         m_abortRequested.store(false);
         m_pauseRequested.store(false);
@@ -78,33 +72,21 @@ public:
 
     void requestPause() {
         m_pauseRequested.store(true);
-        if (m_stationMgr) {
-            m_stationMgr->sendCommand(PackMLCommand::Suspend);
-        }
     }
 
     void requestResume() {
         m_pauseRequested.store(false);
         m_pauseCondition.wakeAll();
-        if (m_stationMgr) {
-            m_stationMgr->sendCommand(PackMLCommand::Unsuspend);
-        }
     }
 
     void requestStop() {
         m_abortRequested.store(true);
         m_pauseCondition.wakeAll();
-        if (m_stationMgr) {
-            m_stationMgr->sendCommand(PackMLCommand::Stop);
-        }
     }
 
     void requestAbort() {
         m_abortRequested.store(true);
         m_pauseCondition.wakeAll();
-        if (m_stationMgr) {
-            m_stationMgr->sendCommand(PackMLCommand::Abort);
-        }
     }
 
     void stop() {
@@ -138,6 +120,7 @@ signals:
     void flowCompleted(bool success, const QString& error);
     void executionPaused();
     void executionResumed();
+    void alarmRaised(int code, const QString& station, const QString& message, int level);
 
 private:
     void executeLoop() {
@@ -168,10 +151,6 @@ private:
             m_currentStepIdx.store(i);
             const CompiledFlowStep& step = m_compiledFlow.steps[i];
 
-            if (m_stationMgr) {
-                m_stationMgr->setExecutingNodeIndex(i);
-            }
-
             emit stepStarted(i, step.caption);
             emit flowProgressChanged(i, totalSteps);
 
@@ -180,24 +159,14 @@ private:
             if (!stepOk) {
                 success = false;
                 errorMsg = QString("Step [%1] failed: %2").arg(step.caption, step.nodeType);
+                emit alarmRaised(1000 + i, m_stationName, errorMsg, 3);
                 break;
             }
 
             emit stepCompleted(i, step.caption);
-
-            if (m_stationMgr && m_stationMgr->getState() == PackMLState::Suspended) {
-            }
         }
 
         m_running.store(false);
-
-        if (m_stationMgr) {
-            if (success) {
-                m_stationMgr->setExecutingNodeIndex(-1);
-            } else {
-                m_stationMgr->sendCommand(PackMLCommand::Stop);
-            }
-        }
 
         emit flowCompleted(success, errorMsg);
         if (m_completedHandler) {
@@ -247,7 +216,7 @@ private:
     WaitConditionHandler m_waitHandler;
     IOHandler m_ioHandler;
     FlowCompletedHandler m_completedHandler;
-    StationStateManager* m_stationMgr = nullptr;
+    QString m_stationName;
 
     CompiledFlow m_compiledFlow;
     QThread* m_workerThread;

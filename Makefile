@@ -111,14 +111,20 @@ SOURCES       = libs\NodeEditor\src\Connection.cpp \
 		core\TaskEngine.cpp \
 		core\TriggerManager.cpp \
 		core\TaskEngineService.cpp \
+		core\CommandRouter.cpp \
 		framework\MVC\BaseController.cpp \
 		framework\MVC\BaseModel.cpp \
 		framework\MVC\BaseView.cpp \
+		framework\MVC\StationModel.cpp \
+		framework\MVC\StationController.cpp \
 		ui\OscilloscopeWidget.cpp \
 		ui\StepQueueWidget.cpp \
 		ui\StatusManagerWidget.cpp \
 		ui\DebugTerminal.cpp \
 		ui\FlowEditorWidget.cpp \
+		ui\StationTreeWidget.cpp \
+		ui\MultiStationFlowEditor.cpp \
+		ui\StationDashboardWidget.cpp \
 		ui\models\FlowBaseNodeModel.cpp \
 		ui\models\MoveAbsNodeModel.cpp \
 		ui\models\MoveRelNodeModel.cpp \
@@ -162,10 +168,12 @@ SOURCES       = libs\NodeEditor\src\Connection.cpp \
 		moc_LogThread.cpp \
 		moc_Application.cpp \
 		moc_ThreadManager.cpp \
-		moc_MVCManager.cpp \
 		moc_BaseController.cpp \
 		moc_BaseModel.cpp \
 		moc_BaseView.cpp \
+		moc_StationModel.cpp \
+		moc_StationController.cpp \
+		moc_MVCManager.cpp \
 		moc_ServiceBus.cpp \
 		moc_PluginManager.cpp \
 		moc_OscilloscopeManager.cpp \
@@ -182,11 +190,15 @@ SOURCES       = libs\NodeEditor\src\Connection.cpp \
 		moc_TaskEngine.cpp \
 		moc_TriggerManager.cpp \
 		moc_TaskEngineService.cpp \
+		moc_CommandRouter.cpp \
 		moc_OscilloscopeWidget.cpp \
 		moc_StepQueueWidget.cpp \
 		moc_StatusManagerWidget.cpp \
 		moc_DebugTerminal.cpp \
 		moc_FlowEditorWidget.cpp \
+		moc_StationTreeWidget.cpp \
+		moc_MultiStationFlowEditor.cpp \
+		moc_StationDashboardWidget.cpp \
 		moc_FlowBaseNodeModel.cpp \
 		moc_MoveAbsNodeModel.cpp \
 		moc_MoveRelNodeModel.cpp \
@@ -205,7 +217,6 @@ SOURCES       = libs\NodeEditor\src\Connection.cpp \
 		moc_ScriptNodeModel.cpp \
 		moc_AlarmPanelWidget.cpp \
 		moc_RecipeEditorWidget.cpp \
-		moc_StationDashboardWidget.cpp \
 		moc_StationConfigDialog.cpp \
 		moc_RunControlPanel.cpp \
 		moc_LogManager.cpp \
@@ -271,14 +282,20 @@ OBJECTS       = Connection.o \
 		TaskEngine.o \
 		TriggerManager.o \
 		TaskEngineService.o \
+		CommandRouter.o \
 		BaseController.o \
 		BaseModel.o \
 		BaseView.o \
+		StationModel.o \
+		StationController.o \
 		OscilloscopeWidget.o \
 		StepQueueWidget.o \
 		StatusManagerWidget.o \
 		DebugTerminal.o \
 		FlowEditorWidget.o \
+		StationTreeWidget.o \
+		MultiStationFlowEditor.o \
+		StationDashboardWidget.o \
 		FlowBaseNodeModel.o \
 		MoveAbsNodeModel.o \
 		MoveRelNodeModel.o \
@@ -323,10 +340,12 @@ OBJECTS       = Connection.o \
 		moc_LogThread.o \
 		moc_Application.o \
 		moc_ThreadManager.o \
-		moc_MVCManager.o \
 		moc_BaseController.o \
 		moc_BaseModel.o \
 		moc_BaseView.o \
+		moc_StationModel.o \
+		moc_StationController.o \
+		moc_MVCManager.o \
 		moc_ServiceBus.o \
 		moc_PluginManager.o \
 		moc_OscilloscopeManager.o \
@@ -343,11 +362,15 @@ OBJECTS       = Connection.o \
 		moc_TaskEngine.o \
 		moc_TriggerManager.o \
 		moc_TaskEngineService.o \
+		moc_CommandRouter.o \
 		moc_OscilloscopeWidget.o \
 		moc_StepQueueWidget.o \
 		moc_StatusManagerWidget.o \
 		moc_DebugTerminal.o \
 		moc_FlowEditorWidget.o \
+		moc_StationTreeWidget.o \
+		moc_MultiStationFlowEditor.o \
+		moc_StationDashboardWidget.o \
 		moc_FlowBaseNodeModel.o \
 		moc_MoveAbsNodeModel.o \
 		moc_MoveRelNodeModel.o \
@@ -366,7 +389,6 @@ OBJECTS       = Connection.o \
 		moc_ScriptNodeModel.o \
 		moc_AlarmPanelWidget.o \
 		moc_RecipeEditorWidget.o \
-		moc_StationDashboardWidget.o \
 		moc_StationConfigDialog.o \
 		moc_RunControlPanel.o \
 		moc_LogManager.o \
@@ -427,10 +449,12 @@ DIST          = schema/StationSchema.json \
 		util\LogLevel.h \
 		framework\Core\Application.h \
 		framework\Core\ThreadManager.h \
-		framework\MVC\MVCManager.h \
 		framework\MVC\BaseController.h \
 		framework\MVC\BaseModel.h \
 		framework\MVC\BaseView.h \
+		framework\MVC\StationModel.h \
+		framework\MVC\StationController.h \
+		framework\MVC\MVCManager.h \
 		shared\IMotionEngine.h \
 		shared\IStepSequence.h \
 		core\ServiceBus.h \
@@ -464,11 +488,15 @@ DIST          = schema/StationSchema.json \
 		core\TaskEngine.h \
 		core\TriggerManager.h \
 		core\TaskEngineService.h \
+		core\CommandRouter.h \
 		ui\OscilloscopeWidget.h \
 		ui\StepQueueWidget.h \
 		ui\StatusManagerWidget.h \
 		ui\DebugTerminal.h \
 		ui\FlowEditorWidget.h \
+		ui\StationTreeWidget.h \
+		ui\MultiStationFlowEditor.h \
+		ui\StationDashboardWidget.h \
 		ui\models\FlowTaskData.h \
 		ui\models\FlowBaseNodeModel.h \
 		ui\models\MoveAbsNodeModel.h \
@@ -490,7 +518,6 @@ DIST          = schema/StationSchema.json \
 		ui\FlowNodeItem.h \
 		ui\AlarmPanelWidget.h \
 		ui\RecipeEditorWidget.h \
-		ui\StationDashboardWidget.h \
 		ui\StationConfigDialog.h \
 		ui\RunControlPanel.h \
 		framework\Core\LogManager.h \
@@ -555,14 +582,20 @@ DIST          = schema/StationSchema.json \
 		core\TaskEngine.cpp \
 		core\TriggerManager.cpp \
 		core\TaskEngineService.cpp \
+		core\CommandRouter.cpp \
 		framework\MVC\BaseController.cpp \
 		framework\MVC\BaseModel.cpp \
 		framework\MVC\BaseView.cpp \
+		framework\MVC\StationModel.cpp \
+		framework\MVC\StationController.cpp \
 		ui\OscilloscopeWidget.cpp \
 		ui\StepQueueWidget.cpp \
 		ui\StatusManagerWidget.cpp \
 		ui\DebugTerminal.cpp \
 		ui\FlowEditorWidget.cpp \
+		ui\StationTreeWidget.cpp \
+		ui\MultiStationFlowEditor.cpp \
+		ui\StationDashboardWidget.cpp \
 		ui\models\FlowBaseNodeModel.cpp \
 		ui\models\MoveAbsNodeModel.cpp \
 		ui\models\MoveRelNodeModel.cpp \
@@ -768,6 +801,7 @@ Makefile: Aeterna.pro C:/Qt/Qt5.14.0/5.14.0/mingw73_32/mkspecs/win32-g++/qmake.c
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/mkspecs/features/qt_config.prf \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/mkspecs/win32-g++/qmake.conf \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/mkspecs/features/spec_post.prf \
+		.qmake.stash \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/mkspecs/features/exclusive_builds.prf \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/mkspecs/features/toolchain.prf \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/mkspecs/features/default_pre.prf \
@@ -977,6 +1011,7 @@ C:/Qt/Qt5.14.0/5.14.0/mingw73_32/mkspecs/features/qt_functions.prf:
 C:/Qt/Qt5.14.0/5.14.0/mingw73_32/mkspecs/features/qt_config.prf:
 C:/Qt/Qt5.14.0/5.14.0/mingw73_32/mkspecs/win32-g++/qmake.conf:
 C:/Qt/Qt5.14.0/5.14.0/mingw73_32/mkspecs/features/spec_post.prf:
+.qmake.stash:
 C:/Qt/Qt5.14.0/5.14.0/mingw73_32/mkspecs/features/exclusive_builds.prf:
 C:/Qt/Qt5.14.0/5.14.0/mingw73_32/mkspecs/features/toolchain.prf:
 C:/Qt/Qt5.14.0/5.14.0/mingw73_32/mkspecs/features/default_pre.prf:
@@ -1015,11 +1050,11 @@ qmake: FORCE
 qmake_all: FORCE
 
 dist:
-	$(ZIP) Aeterna.zip $(SOURCES) $(DIST) Aeterna.pro C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\spec_pre.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\qdevice.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\device_config.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\common\sanitize.conf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\common\gcc-base.conf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\common\g++-base.conf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\common\angle.conf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\win32\windows_vulkan_sdk.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\common\windows-vulkan.conf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\common\g++-win32.conf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\common\windows-desktop.conf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\qconfig.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3danimation.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3danimation_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dcore.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dcore_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dextras.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dextras_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dinput.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dinput_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dlogic.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dlogic_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dquick.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dquick_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dquickanimation.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dquickanimation_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dquickextras.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dquickextras_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dquickinput.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dquickinput_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dquickrender.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dquickrender_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dquickscene2d.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dquickscene2d_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3drender.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3drender_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_accessibility_support_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_axbase.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_axbase_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_axcontainer.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_axcontainer_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_axserver.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_axserver_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_bluetooth.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_bluetooth_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_bodymovin_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_bootstrap_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_charts.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_charts_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_concurrent.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_concurrent_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_core.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_core_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_datavisualization.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_datavisualization_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_dbus.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_dbus_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_designer.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_designer_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_designercomponents_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_devicediscovery_support_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_edid_support_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_egl_support_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_eventdispatcher_support_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_fb_support_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_fontdatabase_support_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_gamepad.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_gamepad_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_gui.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_gui_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_help.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_help_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_location.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_location_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_multimedia.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_multimedia_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_multimediawidgets.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_multimediawidgets_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_network.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_network_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_networkauth.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_networkauth_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_nfc.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_nfc_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_opengl.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_opengl_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_openglextensions.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_openglextensions_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_packetprotocol_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_platformcompositor_support_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_positioning.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_positioning_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_positioningquick.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_positioningquick_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_printsupport.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_printsupport_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_purchasing.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_purchasing_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_qml.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_qml_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_qmldebug_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_qmldevtools_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_qmlmodels.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_qmlmodels_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_qmltest.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_qmltest_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_qmlworkerscript.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_qmlworkerscript_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_qtmultimediaquicktools_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quick.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quick3d.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quick3d_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quick3dassetimport.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quick3dassetimport_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quick3drender.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quick3drender_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quick3druntimerender.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quick3druntimerender_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quick3dutils.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quick3dutils_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quick_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quickcontrols2.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quickcontrols2_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quickparticles_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quickshapes_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quicktemplates2.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quicktemplates2_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quickwidgets.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quickwidgets_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_remoteobjects.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_remoteobjects_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_repparser.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_repparser_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_script.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_script_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_scripttools.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_scripttools_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_scxml.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_scxml_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_sensors.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_sensors_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_serialbus.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_serialbus_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_serialport.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_serialport_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_sql.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_sql_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_svg.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_svg_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_testlib.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_testlib_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_texttospeech.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_texttospeech_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_theme_support_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_uiplugin.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_uitools.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_uitools_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_virtualkeyboard.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_virtualkeyboard_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_webchannel.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_webchannel_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_websockets.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_websockets_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_widgets.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_widgets_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_windowsuiautomation_support_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_winextras.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_winextras_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_xml.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_xml_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_xmlpatterns.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_xmlpatterns_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\qt_functions.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\qt_config.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\win32-g++\qmake.conf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\spec_post.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\exclusive_builds.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\toolchain.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\default_pre.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\win32\default_pre.prf libs\NodeEditor\NodeEditor.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\resolve_config.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\default_post.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\precompile_header.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\warn_on.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\qt.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\resources_functions.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\resources.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\moc.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\win32\opengl.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\uic.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\qmake_use.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\file_copies.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\win32\windows.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\testcase_targets.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\exceptions.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\yacc.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\lex.prf Aeterna.pro libs\NodeEditor\resources\resources.qrc C:\Qt\Qt5.14.0\5.14.0\mingw73_32\lib\Qt5PrintSupport.prl C:\Qt\Qt5.14.0\5.14.0\mingw73_32\lib\Qt5Widgets.prl C:\Qt\Qt5.14.0\5.14.0\mingw73_32\lib\Qt5Gui.prl C:\Qt\Qt5.14.0\5.14.0\mingw73_32\lib\Qt5Sql.prl C:\Qt\Qt5.14.0\5.14.0\mingw73_32\lib\Qt5Network.prl C:\Qt\Qt5.14.0\5.14.0\mingw73_32\lib\Qt5Concurrent.prl C:\Qt\Qt5.14.0\5.14.0\mingw73_32\lib\Qt5Core.prl C:\Qt\Qt5.14.0\5.14.0\mingw73_32\lib\qtmain.prl   libs\NodeEditor\resources\resources.qrc C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\data\dummy.cpp libs\NodeEditor\include\nodes\internal\Compiler.hpp libs\NodeEditor\include\nodes\internal\Connection.hpp libs\NodeEditor\include\nodes\internal\ConnectionGeometry.hpp libs\NodeEditor\include\nodes\internal\ConnectionGraphicsObject.hpp libs\NodeEditor\include\nodes\internal\ConnectionState.hpp libs\NodeEditor\include\nodes\internal\ConnectionStyle.hpp libs\NodeEditor\include\nodes\internal\DataModelRegistry.hpp libs\NodeEditor\include\nodes\internal\Export.hpp libs\NodeEditor\include\nodes\internal\FlowScene.hpp libs\NodeEditor\include\nodes\internal\FlowView.hpp libs\NodeEditor\include\nodes\internal\FlowViewStyle.hpp libs\NodeEditor\include\nodes\internal\memory.hpp libs\NodeEditor\include\nodes\internal\Node.hpp libs\NodeEditor\include\nodes\internal\NodeData.hpp libs\NodeEditor\include\nodes\internal\NodeDataModel.hpp libs\NodeEditor\include\nodes\internal\NodeGeometry.hpp libs\NodeEditor\include\nodes\internal\NodeGraphicsObject.hpp libs\NodeEditor\include\nodes\internal\NodePainterDelegate.hpp libs\NodeEditor\include\nodes\internal\NodeState.hpp libs\NodeEditor\include\nodes\internal\NodeStyle.hpp libs\NodeEditor\include\nodes\internal\OperatingSystem.hpp libs\NodeEditor\include\nodes\internal\PortType.hpp libs\NodeEditor\include\nodes\internal\QStringStdHash.hpp libs\NodeEditor\include\nodes\internal\QUuidStdHash.hpp libs\NodeEditor\include\nodes\internal\Serializable.hpp libs\NodeEditor\include\nodes\internal\Style.hpp libs\NodeEditor\include\nodes\internal\StyleCollection.hpp libs\NodeEditor\include\nodes\internal\TypeConverter.hpp mainwindow.h motioncontroller.h configmanager.h qcustomplot.h sql\sqlitemanager.h sql\sqlite.h sql\systemsettings.h sql\SQLiteConnection.h sql\SQLiteConnectionFactory.h sql\SQLiteDatabaseManager.h sql\SQLiteManagerMigration.h sql\sqlite_types.h sql\SystemConnection.h sql\SystemRepository.h sql\TableManager.h sql\DatabaseManager.h sql\SimpleParamManager.h util\LogHandler.h util\LogThread.h util\threadpool.h util\DbExecutor.h util\LogLevel.h framework\Core\Application.h framework\Core\ThreadManager.h framework\MVC\MVCManager.h framework\MVC\BaseController.h framework\MVC\BaseModel.h framework\MVC\BaseView.h shared\IMotionEngine.h shared\IStepSequence.h core\ServiceBus.h core\PluginManager.h core\OscilloscopeManager.h core\StepAction.h core\StepSequenceManager.h core\StepManager.h core\SystemState.h core\SystemStateManager.h core\PackMLStateMachine.h core\StationStateManager.h core\StationDef.h core\FlowGraph.h core\FlowSerializer.h core\FlowCompiler.h core\FlowExecutor.h core\AlarmDefs.h core\AlarmManager.h core\RecipeManager.h core\StationGroupExecutor.h core\SPSCRingBuffer.h core\VariableResolver.h core\ConfigLoader.h core\FixedParamTable.h core\AtomicChannelTable.h core\MotionHandlerBridge.h core\TrajectoryPlanner.h core\SimulationEngine.h core\TaskContext.h core\TaskEngine.h core\TriggerManager.h core\TaskEngineService.h ui\OscilloscopeWidget.h ui\StepQueueWidget.h ui\StatusManagerWidget.h ui\DebugTerminal.h ui\FlowEditorWidget.h ui\models\FlowTaskData.h ui\models\FlowBaseNodeModel.h ui\models\MoveAbsNodeModel.h ui\models\MoveRelNodeModel.h ui\models\JogNodeModel.h ui\models\HomingNodeModel.h ui\models\IOOutputNodeModel.h ui\models\IOInputNodeModel.h ui\models\CylinderCtrlNodeModel.h ui\models\SensorWaitNodeModel.h ui\models\CameraTriggerNodeModel.h ui\models\WaitTimeNodeModel.h ui\models\CallStationNodeModel.h ui\models\ConditionNodeModel.h ui\models\ForLoopNodeModel.h ui\models\WhileLoopNodeModel.h ui\models\ScriptNodeModel.h ui\models\NodeRegistry.h ui\FlowNodeItem.h ui\AlarmPanelWidget.h ui\RecipeEditorWidget.h ui\StationDashboardWidget.h ui\StationConfigDialog.h ui\RunControlPanel.h framework\Core\LogManager.h framework\Core\DataFlowManager.h sql\PlcDataRepository.h  libs\NodeEditor\src\Connection.cpp libs\NodeEditor\src\ConnectionBlurEffect.cpp libs\NodeEditor\src\ConnectionGeometry.cpp libs\NodeEditor\src\ConnectionGraphicsObject.cpp libs\NodeEditor\src\ConnectionPainter.cpp libs\NodeEditor\src\ConnectionState.cpp libs\NodeEditor\src\ConnectionStyle.cpp libs\NodeEditor\src\DataModelRegistry.cpp libs\NodeEditor\src\FlowScene.cpp libs\NodeEditor\src\FlowView.cpp libs\NodeEditor\src\FlowViewStyle.cpp libs\NodeEditor\src\Node.cpp libs\NodeEditor\src\NodeConnectionInteraction.cpp libs\NodeEditor\src\NodeDataModel.cpp libs\NodeEditor\src\NodeGeometry.cpp libs\NodeEditor\src\NodeGraphicsObject.cpp libs\NodeEditor\src\NodePainter.cpp libs\NodeEditor\src\NodeState.cpp libs\NodeEditor\src\NodeStyle.cpp libs\NodeEditor\src\Properties.cpp libs\NodeEditor\src\StyleCollection.cpp main.cpp mainwindow.cpp motioncontroller.cpp configmanager.cpp qcustomplot.cpp sql\sqlitemanager.cpp sql\sqlite.cpp sql\systemsettings.cpp sql\SQLiteConnection.cpp sql\SQLiteConnectionFactory.cpp sql\SQLiteDatabaseManager.cpp sql\SQLiteManagerMigration.cpp sql\SystemConnection.cpp sql\SystemRepository.cpp sql\TableManager.cpp sql\DatabaseManager.cpp sql\SimpleParamManager.cpp util\LogHandler.cpp util\LogThread.cpp util\ThreadPool.cpp util\ThreadManager.cpp framework\Core\Application.cpp framework\MVC\MVCManager.cpp core\ServiceBus.cpp core\PluginManager.cpp core\OscilloscopeManager.cpp core\StepSequenceManager.cpp core\StepManager.cpp core\SystemStateManager.cpp core\StationStateManager.cpp core\StationGroupExecutor.cpp core\TrajectoryPlanner.cpp core\SimulationEngine.cpp core\VariableResolver.cpp core\ConfigLoader.cpp core\TaskContext.cpp core\TaskEngine.cpp core\TriggerManager.cpp core\TaskEngineService.cpp framework\MVC\BaseController.cpp framework\MVC\BaseModel.cpp framework\MVC\BaseView.cpp ui\OscilloscopeWidget.cpp ui\StepQueueWidget.cpp ui\StatusManagerWidget.cpp ui\DebugTerminal.cpp ui\FlowEditorWidget.cpp ui\models\FlowBaseNodeModel.cpp ui\models\MoveAbsNodeModel.cpp ui\models\MoveRelNodeModel.cpp ui\models\JogNodeModel.cpp ui\models\HomingNodeModel.cpp ui\models\IOOutputNodeModel.cpp ui\models\IOInputNodeModel.cpp ui\models\CylinderCtrlNodeModel.cpp ui\models\SensorWaitNodeModel.cpp ui\models\CameraTriggerNodeModel.cpp ui\models\WaitTimeNodeModel.cpp ui\models\CallStationNodeModel.cpp ui\models\ForLoopNodeModel.cpp ui\models\WhileLoopNodeModel.cpp ui\models\ScriptNodeModel.cpp ui\models\NodeRegistry.cpp mainwindow.ui    
+	$(ZIP) Aeterna.zip $(SOURCES) $(DIST) Aeterna.pro C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\spec_pre.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\qdevice.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\device_config.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\common\sanitize.conf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\common\gcc-base.conf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\common\g++-base.conf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\common\angle.conf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\win32\windows_vulkan_sdk.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\common\windows-vulkan.conf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\common\g++-win32.conf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\common\windows-desktop.conf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\qconfig.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3danimation.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3danimation_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dcore.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dcore_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dextras.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dextras_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dinput.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dinput_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dlogic.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dlogic_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dquick.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dquick_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dquickanimation.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dquickanimation_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dquickextras.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dquickextras_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dquickinput.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dquickinput_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dquickrender.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dquickrender_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dquickscene2d.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3dquickscene2d_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3drender.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_3drender_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_accessibility_support_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_axbase.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_axbase_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_axcontainer.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_axcontainer_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_axserver.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_axserver_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_bluetooth.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_bluetooth_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_bodymovin_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_bootstrap_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_charts.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_charts_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_concurrent.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_concurrent_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_core.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_core_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_datavisualization.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_datavisualization_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_dbus.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_dbus_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_designer.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_designer_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_designercomponents_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_devicediscovery_support_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_edid_support_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_egl_support_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_eventdispatcher_support_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_fb_support_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_fontdatabase_support_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_gamepad.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_gamepad_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_gui.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_gui_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_help.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_help_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_location.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_location_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_multimedia.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_multimedia_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_multimediawidgets.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_multimediawidgets_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_network.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_network_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_networkauth.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_networkauth_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_nfc.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_nfc_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_opengl.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_opengl_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_openglextensions.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_openglextensions_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_packetprotocol_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_platformcompositor_support_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_positioning.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_positioning_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_positioningquick.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_positioningquick_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_printsupport.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_printsupport_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_purchasing.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_purchasing_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_qml.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_qml_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_qmldebug_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_qmldevtools_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_qmlmodels.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_qmlmodels_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_qmltest.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_qmltest_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_qmlworkerscript.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_qmlworkerscript_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_qtmultimediaquicktools_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quick.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quick3d.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quick3d_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quick3dassetimport.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quick3dassetimport_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quick3drender.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quick3drender_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quick3druntimerender.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quick3druntimerender_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quick3dutils.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quick3dutils_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quick_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quickcontrols2.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quickcontrols2_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quickparticles_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quickshapes_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quicktemplates2.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quicktemplates2_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quickwidgets.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_quickwidgets_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_remoteobjects.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_remoteobjects_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_repparser.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_repparser_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_script.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_script_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_scripttools.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_scripttools_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_scxml.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_scxml_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_sensors.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_sensors_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_serialbus.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_serialbus_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_serialport.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_serialport_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_sql.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_sql_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_svg.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_svg_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_testlib.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_testlib_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_texttospeech.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_texttospeech_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_theme_support_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_uiplugin.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_uitools.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_uitools_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_virtualkeyboard.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_virtualkeyboard_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_webchannel.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_webchannel_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_websockets.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_websockets_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_widgets.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_widgets_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_windowsuiautomation_support_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_winextras.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_winextras_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_xml.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_xml_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_xmlpatterns.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\modules\qt_lib_xmlpatterns_private.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\qt_functions.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\qt_config.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\win32-g++\qmake.conf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\spec_post.prf .qmake.stash C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\exclusive_builds.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\toolchain.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\default_pre.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\win32\default_pre.prf libs\NodeEditor\NodeEditor.pri C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\resolve_config.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\default_post.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\precompile_header.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\warn_on.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\qt.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\resources_functions.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\resources.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\moc.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\win32\opengl.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\uic.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\qmake_use.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\file_copies.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\win32\windows.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\testcase_targets.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\exceptions.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\yacc.prf C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\lex.prf Aeterna.pro libs\NodeEditor\resources\resources.qrc C:\Qt\Qt5.14.0\5.14.0\mingw73_32\lib\Qt5PrintSupport.prl C:\Qt\Qt5.14.0\5.14.0\mingw73_32\lib\Qt5Widgets.prl C:\Qt\Qt5.14.0\5.14.0\mingw73_32\lib\Qt5Gui.prl C:\Qt\Qt5.14.0\5.14.0\mingw73_32\lib\Qt5Sql.prl C:\Qt\Qt5.14.0\5.14.0\mingw73_32\lib\Qt5Network.prl C:\Qt\Qt5.14.0\5.14.0\mingw73_32\lib\Qt5Concurrent.prl C:\Qt\Qt5.14.0\5.14.0\mingw73_32\lib\Qt5Core.prl C:\Qt\Qt5.14.0\5.14.0\mingw73_32\lib\qtmain.prl   libs\NodeEditor\resources\resources.qrc C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\data\dummy.cpp libs\NodeEditor\include\nodes\internal\Compiler.hpp libs\NodeEditor\include\nodes\internal\Connection.hpp libs\NodeEditor\include\nodes\internal\ConnectionGeometry.hpp libs\NodeEditor\include\nodes\internal\ConnectionGraphicsObject.hpp libs\NodeEditor\include\nodes\internal\ConnectionState.hpp libs\NodeEditor\include\nodes\internal\ConnectionStyle.hpp libs\NodeEditor\include\nodes\internal\DataModelRegistry.hpp libs\NodeEditor\include\nodes\internal\Export.hpp libs\NodeEditor\include\nodes\internal\FlowScene.hpp libs\NodeEditor\include\nodes\internal\FlowView.hpp libs\NodeEditor\include\nodes\internal\FlowViewStyle.hpp libs\NodeEditor\include\nodes\internal\memory.hpp libs\NodeEditor\include\nodes\internal\Node.hpp libs\NodeEditor\include\nodes\internal\NodeData.hpp libs\NodeEditor\include\nodes\internal\NodeDataModel.hpp libs\NodeEditor\include\nodes\internal\NodeGeometry.hpp libs\NodeEditor\include\nodes\internal\NodeGraphicsObject.hpp libs\NodeEditor\include\nodes\internal\NodePainterDelegate.hpp libs\NodeEditor\include\nodes\internal\NodeState.hpp libs\NodeEditor\include\nodes\internal\NodeStyle.hpp libs\NodeEditor\include\nodes\internal\OperatingSystem.hpp libs\NodeEditor\include\nodes\internal\PortType.hpp libs\NodeEditor\include\nodes\internal\QStringStdHash.hpp libs\NodeEditor\include\nodes\internal\QUuidStdHash.hpp libs\NodeEditor\include\nodes\internal\Serializable.hpp libs\NodeEditor\include\nodes\internal\Style.hpp libs\NodeEditor\include\nodes\internal\StyleCollection.hpp libs\NodeEditor\include\nodes\internal\TypeConverter.hpp mainwindow.h motioncontroller.h configmanager.h qcustomplot.h sql\sqlitemanager.h sql\sqlite.h sql\systemsettings.h sql\SQLiteConnection.h sql\SQLiteConnectionFactory.h sql\SQLiteDatabaseManager.h sql\SQLiteManagerMigration.h sql\sqlite_types.h sql\SystemConnection.h sql\SystemRepository.h sql\TableManager.h sql\DatabaseManager.h sql\SimpleParamManager.h util\LogHandler.h util\LogThread.h util\threadpool.h util\DbExecutor.h util\LogLevel.h framework\Core\Application.h framework\Core\ThreadManager.h framework\MVC\BaseController.h framework\MVC\BaseModel.h framework\MVC\BaseView.h framework\MVC\StationModel.h framework\MVC\StationController.h framework\MVC\MVCManager.h shared\IMotionEngine.h shared\IStepSequence.h core\ServiceBus.h core\PluginManager.h core\OscilloscopeManager.h core\StepAction.h core\StepSequenceManager.h core\StepManager.h core\SystemState.h core\SystemStateManager.h core\PackMLStateMachine.h core\StationStateManager.h core\StationDef.h core\FlowGraph.h core\FlowSerializer.h core\FlowCompiler.h core\FlowExecutor.h core\AlarmDefs.h core\AlarmManager.h core\RecipeManager.h core\StationGroupExecutor.h core\SPSCRingBuffer.h core\VariableResolver.h core\ConfigLoader.h core\FixedParamTable.h core\AtomicChannelTable.h core\MotionHandlerBridge.h core\TrajectoryPlanner.h core\SimulationEngine.h core\TaskContext.h core\TaskEngine.h core\TriggerManager.h core\TaskEngineService.h core\CommandRouter.h ui\OscilloscopeWidget.h ui\StepQueueWidget.h ui\StatusManagerWidget.h ui\DebugTerminal.h ui\FlowEditorWidget.h ui\StationTreeWidget.h ui\MultiStationFlowEditor.h ui\StationDashboardWidget.h ui\models\FlowTaskData.h ui\models\FlowBaseNodeModel.h ui\models\MoveAbsNodeModel.h ui\models\MoveRelNodeModel.h ui\models\JogNodeModel.h ui\models\HomingNodeModel.h ui\models\IOOutputNodeModel.h ui\models\IOInputNodeModel.h ui\models\CylinderCtrlNodeModel.h ui\models\SensorWaitNodeModel.h ui\models\CameraTriggerNodeModel.h ui\models\WaitTimeNodeModel.h ui\models\CallStationNodeModel.h ui\models\ConditionNodeModel.h ui\models\ForLoopNodeModel.h ui\models\WhileLoopNodeModel.h ui\models\ScriptNodeModel.h ui\models\NodeRegistry.h ui\FlowNodeItem.h ui\AlarmPanelWidget.h ui\RecipeEditorWidget.h ui\StationConfigDialog.h ui\RunControlPanel.h framework\Core\LogManager.h framework\Core\DataFlowManager.h sql\PlcDataRepository.h  libs\NodeEditor\src\Connection.cpp libs\NodeEditor\src\ConnectionBlurEffect.cpp libs\NodeEditor\src\ConnectionGeometry.cpp libs\NodeEditor\src\ConnectionGraphicsObject.cpp libs\NodeEditor\src\ConnectionPainter.cpp libs\NodeEditor\src\ConnectionState.cpp libs\NodeEditor\src\ConnectionStyle.cpp libs\NodeEditor\src\DataModelRegistry.cpp libs\NodeEditor\src\FlowScene.cpp libs\NodeEditor\src\FlowView.cpp libs\NodeEditor\src\FlowViewStyle.cpp libs\NodeEditor\src\Node.cpp libs\NodeEditor\src\NodeConnectionInteraction.cpp libs\NodeEditor\src\NodeDataModel.cpp libs\NodeEditor\src\NodeGeometry.cpp libs\NodeEditor\src\NodeGraphicsObject.cpp libs\NodeEditor\src\NodePainter.cpp libs\NodeEditor\src\NodeState.cpp libs\NodeEditor\src\NodeStyle.cpp libs\NodeEditor\src\Properties.cpp libs\NodeEditor\src\StyleCollection.cpp main.cpp mainwindow.cpp motioncontroller.cpp configmanager.cpp qcustomplot.cpp sql\sqlitemanager.cpp sql\sqlite.cpp sql\systemsettings.cpp sql\SQLiteConnection.cpp sql\SQLiteConnectionFactory.cpp sql\SQLiteDatabaseManager.cpp sql\SQLiteManagerMigration.cpp sql\SystemConnection.cpp sql\SystemRepository.cpp sql\TableManager.cpp sql\DatabaseManager.cpp sql\SimpleParamManager.cpp util\LogHandler.cpp util\LogThread.cpp util\ThreadPool.cpp util\ThreadManager.cpp framework\Core\Application.cpp framework\MVC\MVCManager.cpp core\ServiceBus.cpp core\PluginManager.cpp core\OscilloscopeManager.cpp core\StepSequenceManager.cpp core\StepManager.cpp core\SystemStateManager.cpp core\StationStateManager.cpp core\StationGroupExecutor.cpp core\TrajectoryPlanner.cpp core\SimulationEngine.cpp core\VariableResolver.cpp core\ConfigLoader.cpp core\TaskContext.cpp core\TaskEngine.cpp core\TriggerManager.cpp core\TaskEngineService.cpp core\CommandRouter.cpp framework\MVC\BaseController.cpp framework\MVC\BaseModel.cpp framework\MVC\BaseView.cpp framework\MVC\StationModel.cpp framework\MVC\StationController.cpp ui\OscilloscopeWidget.cpp ui\StepQueueWidget.cpp ui\StatusManagerWidget.cpp ui\DebugTerminal.cpp ui\FlowEditorWidget.cpp ui\StationTreeWidget.cpp ui\MultiStationFlowEditor.cpp ui\StationDashboardWidget.cpp ui\models\FlowBaseNodeModel.cpp ui\models\MoveAbsNodeModel.cpp ui\models\MoveRelNodeModel.cpp ui\models\JogNodeModel.cpp ui\models\HomingNodeModel.cpp ui\models\IOOutputNodeModel.cpp ui\models\IOInputNodeModel.cpp ui\models\CylinderCtrlNodeModel.cpp ui\models\SensorWaitNodeModel.cpp ui\models\CameraTriggerNodeModel.cpp ui\models\WaitTimeNodeModel.cpp ui\models\CallStationNodeModel.cpp ui\models\ForLoopNodeModel.cpp ui\models\WhileLoopNodeModel.cpp ui\models\ScriptNodeModel.cpp ui\models\NodeRegistry.cpp mainwindow.ui    
 
 clean: compiler_clean 
-	-$(DEL_FILE) Connection.o ConnectionBlurEffect.o ConnectionGeometry.o ConnectionGraphicsObject.o ConnectionPainter.o ConnectionState.o ConnectionStyle.o DataModelRegistry.o FlowScene.o FlowView.o FlowViewStyle.o Node.o NodeConnectionInteraction.o NodeDataModel.o NodeGeometry.o NodeGraphicsObject.o NodePainter.o NodeState.o NodeStyle.o Properties.o StyleCollection.o main.o mainwindow.o motioncontroller.o configmanager.o qcustomplot.o sqlitemanager.o sqlite.o systemsettings.o SQLiteConnection.o SQLiteConnectionFactory.o SQLiteDatabaseManager.o SQLiteManagerMigration.o SystemConnection.o SystemRepository.o TableManager.o DatabaseManager.o SimpleParamManager.o LogHandler.o LogThread.o ThreadPool.o ThreadManager.o Application.o MVCManager.o ServiceBus.o PluginManager.o OscilloscopeManager.o StepSequenceManager.o StepManager.o SystemStateManager.o StationStateManager.o StationGroupExecutor.o TrajectoryPlanner.o SimulationEngine.o VariableResolver.o ConfigLoader.o TaskContext.o TaskEngine.o TriggerManager.o TaskEngineService.o BaseController.o BaseModel.o BaseView.o OscilloscopeWidget.o StepQueueWidget.o StatusManagerWidget.o DebugTerminal.o FlowEditorWidget.o FlowBaseNodeModel.o MoveAbsNodeModel.o MoveRelNodeModel.o JogNodeModel.o HomingNodeModel.o IOOutputNodeModel.o IOInputNodeModel.o CylinderCtrlNodeModel.o SensorWaitNodeModel.o CameraTriggerNodeModel.o WaitTimeNodeModel.o CallStationNodeModel.o ForLoopNodeModel.o WhileLoopNodeModel.o ScriptNodeModel.o NodeRegistry.o qrc_resources.o moc_Connection.o moc_ConnectionGraphicsObject.o moc_FlowScene.o moc_FlowView.o moc_Node.o moc_NodeDataModel.o moc_NodeGraphicsObject.o moc_mainwindow.o moc_motioncontroller.o moc_configmanager.o moc_qcustomplot.o moc_sqlitemanager.o moc_sqlite.o moc_systemsettings.o moc_SQLiteConnection.o moc_SQLiteConnectionFactory.o moc_SQLiteDatabaseManager.o moc_SQLiteManagerMigration.o moc_SystemConnection.o moc_SystemRepository.o moc_TableManager.o moc_DatabaseManager.o moc_SimpleParamManager.o moc_LogHandler.o moc_LogThread.o moc_Application.o
-	-$(DEL_FILE) moc_ThreadManager.o moc_MVCManager.o moc_BaseController.o moc_BaseModel.o moc_BaseView.o moc_ServiceBus.o moc_PluginManager.o moc_OscilloscopeManager.o moc_StepSequenceManager.o moc_StepManager.o moc_SystemStateManager.o moc_StationStateManager.o moc_FlowExecutor.o moc_AlarmManager.o moc_RecipeManager.o moc_StationGroupExecutor.o moc_MotionHandlerBridge.o moc_SimulationEngine.o moc_TaskEngine.o moc_TriggerManager.o moc_TaskEngineService.o moc_OscilloscopeWidget.o moc_StepQueueWidget.o moc_StatusManagerWidget.o moc_DebugTerminal.o moc_FlowEditorWidget.o moc_FlowBaseNodeModel.o moc_MoveAbsNodeModel.o moc_MoveRelNodeModel.o moc_JogNodeModel.o moc_HomingNodeModel.o moc_IOOutputNodeModel.o moc_IOInputNodeModel.o moc_CylinderCtrlNodeModel.o moc_SensorWaitNodeModel.o moc_CameraTriggerNodeModel.o moc_WaitTimeNodeModel.o moc_CallStationNodeModel.o moc_ConditionNodeModel.o moc_ForLoopNodeModel.o moc_WhileLoopNodeModel.o moc_ScriptNodeModel.o moc_AlarmPanelWidget.o moc_RecipeEditorWidget.o moc_StationDashboardWidget.o moc_StationConfigDialog.o moc_RunControlPanel.o moc_LogManager.o moc_DataFlowManager.o moc_PlcDataRepository.o
+	-$(DEL_FILE) Connection.o ConnectionBlurEffect.o ConnectionGeometry.o ConnectionGraphicsObject.o ConnectionPainter.o ConnectionState.o ConnectionStyle.o DataModelRegistry.o FlowScene.o FlowView.o FlowViewStyle.o Node.o NodeConnectionInteraction.o NodeDataModel.o NodeGeometry.o NodeGraphicsObject.o NodePainter.o NodeState.o NodeStyle.o Properties.o StyleCollection.o main.o mainwindow.o motioncontroller.o configmanager.o qcustomplot.o sqlitemanager.o sqlite.o systemsettings.o SQLiteConnection.o SQLiteConnectionFactory.o SQLiteDatabaseManager.o SQLiteManagerMigration.o SystemConnection.o SystemRepository.o TableManager.o DatabaseManager.o SimpleParamManager.o LogHandler.o LogThread.o ThreadPool.o ThreadManager.o Application.o MVCManager.o ServiceBus.o PluginManager.o OscilloscopeManager.o StepSequenceManager.o StepManager.o SystemStateManager.o StationStateManager.o StationGroupExecutor.o TrajectoryPlanner.o SimulationEngine.o VariableResolver.o ConfigLoader.o TaskContext.o TaskEngine.o TriggerManager.o TaskEngineService.o CommandRouter.o BaseController.o BaseModel.o BaseView.o StationModel.o StationController.o OscilloscopeWidget.o StepQueueWidget.o StatusManagerWidget.o DebugTerminal.o FlowEditorWidget.o StationTreeWidget.o MultiStationFlowEditor.o StationDashboardWidget.o FlowBaseNodeModel.o MoveAbsNodeModel.o MoveRelNodeModel.o JogNodeModel.o HomingNodeModel.o IOOutputNodeModel.o IOInputNodeModel.o CylinderCtrlNodeModel.o SensorWaitNodeModel.o CameraTriggerNodeModel.o WaitTimeNodeModel.o CallStationNodeModel.o ForLoopNodeModel.o WhileLoopNodeModel.o ScriptNodeModel.o NodeRegistry.o qrc_resources.o moc_Connection.o moc_ConnectionGraphicsObject.o moc_FlowScene.o moc_FlowView.o moc_Node.o moc_NodeDataModel.o moc_NodeGraphicsObject.o moc_mainwindow.o moc_motioncontroller.o moc_configmanager.o moc_qcustomplot.o moc_sqlitemanager.o moc_sqlite.o moc_systemsettings.o moc_SQLiteConnection.o moc_SQLiteConnectionFactory.o moc_SQLiteDatabaseManager.o moc_SQLiteManagerMigration.o moc_SystemConnection.o
+	-$(DEL_FILE) moc_SystemRepository.o moc_TableManager.o moc_DatabaseManager.o moc_SimpleParamManager.o moc_LogHandler.o moc_LogThread.o moc_Application.o moc_ThreadManager.o moc_BaseController.o moc_BaseModel.o moc_BaseView.o moc_StationModel.o moc_StationController.o moc_MVCManager.o moc_ServiceBus.o moc_PluginManager.o moc_OscilloscopeManager.o moc_StepSequenceManager.o moc_StepManager.o moc_SystemStateManager.o moc_StationStateManager.o moc_FlowExecutor.o moc_AlarmManager.o moc_RecipeManager.o moc_StationGroupExecutor.o moc_MotionHandlerBridge.o moc_SimulationEngine.o moc_TaskEngine.o moc_TriggerManager.o moc_TaskEngineService.o moc_CommandRouter.o moc_OscilloscopeWidget.o moc_StepQueueWidget.o moc_StatusManagerWidget.o moc_DebugTerminal.o moc_FlowEditorWidget.o moc_StationTreeWidget.o moc_MultiStationFlowEditor.o moc_StationDashboardWidget.o moc_FlowBaseNodeModel.o moc_MoveAbsNodeModel.o moc_MoveRelNodeModel.o moc_JogNodeModel.o moc_HomingNodeModel.o moc_IOOutputNodeModel.o moc_IOInputNodeModel.o moc_CylinderCtrlNodeModel.o moc_SensorWaitNodeModel.o moc_CameraTriggerNodeModel.o moc_WaitTimeNodeModel.o moc_CallStationNodeModel.o moc_ConditionNodeModel.o moc_ForLoopNodeModel.o moc_WhileLoopNodeModel.o moc_ScriptNodeModel.o moc_AlarmPanelWidget.o moc_RecipeEditorWidget.o moc_StationConfigDialog.o moc_RunControlPanel.o moc_LogManager.o moc_DataFlowManager.o moc_PlcDataRepository.o
 
 distclean: clean 
 	-$(DEL_FILE) .qmake.stash
@@ -1051,9 +1086,9 @@ compiler_moc_predefs_clean:
 moc_predefs.h: C:/Qt/Qt5.14.0/5.14.0/mingw73_32/mkspecs/features/data/dummy.cpp
 	g++ -fno-keep-inline-dllexport -fno-lto -O0 -g0 -pipe --param ggc-min-expand=30 --param ggc-min-heapsize=131072 -fpermissive -fno-keep-inline-dllexport -std=gnu++1y -w -Wno-unused-parameter -dM -E -o moc_predefs.h C:\Qt\Qt5.14.0\5.14.0\mingw73_32\mkspecs\features\data\dummy.cpp
 
-compiler_moc_header_make_all: moc_Connection.cpp moc_ConnectionGraphicsObject.cpp moc_FlowScene.cpp moc_FlowView.cpp moc_Node.cpp moc_NodeDataModel.cpp moc_NodeGraphicsObject.cpp moc_mainwindow.cpp moc_motioncontroller.cpp moc_configmanager.cpp moc_qcustomplot.cpp moc_sqlitemanager.cpp moc_sqlite.cpp moc_systemsettings.cpp moc_SQLiteConnection.cpp moc_SQLiteConnectionFactory.cpp moc_SQLiteDatabaseManager.cpp moc_SQLiteManagerMigration.cpp moc_SystemConnection.cpp moc_SystemRepository.cpp moc_TableManager.cpp moc_DatabaseManager.cpp moc_SimpleParamManager.cpp moc_LogHandler.cpp moc_LogThread.cpp moc_Application.cpp moc_ThreadManager.cpp moc_MVCManager.cpp moc_BaseController.cpp moc_BaseModel.cpp moc_BaseView.cpp moc_ServiceBus.cpp moc_PluginManager.cpp moc_OscilloscopeManager.cpp moc_StepSequenceManager.cpp moc_StepManager.cpp moc_SystemStateManager.cpp moc_StationStateManager.cpp moc_FlowExecutor.cpp moc_AlarmManager.cpp moc_RecipeManager.cpp moc_StationGroupExecutor.cpp moc_MotionHandlerBridge.cpp moc_SimulationEngine.cpp moc_TaskEngine.cpp moc_TriggerManager.cpp moc_TaskEngineService.cpp moc_OscilloscopeWidget.cpp moc_StepQueueWidget.cpp moc_StatusManagerWidget.cpp moc_DebugTerminal.cpp moc_FlowEditorWidget.cpp moc_FlowBaseNodeModel.cpp moc_MoveAbsNodeModel.cpp moc_MoveRelNodeModel.cpp moc_JogNodeModel.cpp moc_HomingNodeModel.cpp moc_IOOutputNodeModel.cpp moc_IOInputNodeModel.cpp moc_CylinderCtrlNodeModel.cpp moc_SensorWaitNodeModel.cpp moc_CameraTriggerNodeModel.cpp moc_WaitTimeNodeModel.cpp moc_CallStationNodeModel.cpp moc_ConditionNodeModel.cpp moc_ForLoopNodeModel.cpp moc_WhileLoopNodeModel.cpp moc_ScriptNodeModel.cpp moc_AlarmPanelWidget.cpp moc_RecipeEditorWidget.cpp moc_StationDashboardWidget.cpp moc_StationConfigDialog.cpp moc_RunControlPanel.cpp moc_LogManager.cpp moc_DataFlowManager.cpp moc_PlcDataRepository.cpp
+compiler_moc_header_make_all: moc_Connection.cpp moc_ConnectionGraphicsObject.cpp moc_FlowScene.cpp moc_FlowView.cpp moc_Node.cpp moc_NodeDataModel.cpp moc_NodeGraphicsObject.cpp moc_mainwindow.cpp moc_motioncontroller.cpp moc_configmanager.cpp moc_qcustomplot.cpp moc_sqlitemanager.cpp moc_sqlite.cpp moc_systemsettings.cpp moc_SQLiteConnection.cpp moc_SQLiteConnectionFactory.cpp moc_SQLiteDatabaseManager.cpp moc_SQLiteManagerMigration.cpp moc_SystemConnection.cpp moc_SystemRepository.cpp moc_TableManager.cpp moc_DatabaseManager.cpp moc_SimpleParamManager.cpp moc_LogHandler.cpp moc_LogThread.cpp moc_Application.cpp moc_ThreadManager.cpp moc_BaseController.cpp moc_BaseModel.cpp moc_BaseView.cpp moc_StationModel.cpp moc_StationController.cpp moc_MVCManager.cpp moc_ServiceBus.cpp moc_PluginManager.cpp moc_OscilloscopeManager.cpp moc_StepSequenceManager.cpp moc_StepManager.cpp moc_SystemStateManager.cpp moc_StationStateManager.cpp moc_FlowExecutor.cpp moc_AlarmManager.cpp moc_RecipeManager.cpp moc_StationGroupExecutor.cpp moc_MotionHandlerBridge.cpp moc_SimulationEngine.cpp moc_TaskEngine.cpp moc_TriggerManager.cpp moc_TaskEngineService.cpp moc_CommandRouter.cpp moc_OscilloscopeWidget.cpp moc_StepQueueWidget.cpp moc_StatusManagerWidget.cpp moc_DebugTerminal.cpp moc_FlowEditorWidget.cpp moc_StationTreeWidget.cpp moc_MultiStationFlowEditor.cpp moc_StationDashboardWidget.cpp moc_FlowBaseNodeModel.cpp moc_MoveAbsNodeModel.cpp moc_MoveRelNodeModel.cpp moc_JogNodeModel.cpp moc_HomingNodeModel.cpp moc_IOOutputNodeModel.cpp moc_IOInputNodeModel.cpp moc_CylinderCtrlNodeModel.cpp moc_SensorWaitNodeModel.cpp moc_CameraTriggerNodeModel.cpp moc_WaitTimeNodeModel.cpp moc_CallStationNodeModel.cpp moc_ConditionNodeModel.cpp moc_ForLoopNodeModel.cpp moc_WhileLoopNodeModel.cpp moc_ScriptNodeModel.cpp moc_AlarmPanelWidget.cpp moc_RecipeEditorWidget.cpp moc_StationConfigDialog.cpp moc_RunControlPanel.cpp moc_LogManager.cpp moc_DataFlowManager.cpp moc_PlcDataRepository.cpp
 compiler_moc_header_clean:
-	-$(DEL_FILE) moc_Connection.cpp moc_ConnectionGraphicsObject.cpp moc_FlowScene.cpp moc_FlowView.cpp moc_Node.cpp moc_NodeDataModel.cpp moc_NodeGraphicsObject.cpp moc_mainwindow.cpp moc_motioncontroller.cpp moc_configmanager.cpp moc_qcustomplot.cpp moc_sqlitemanager.cpp moc_sqlite.cpp moc_systemsettings.cpp moc_SQLiteConnection.cpp moc_SQLiteConnectionFactory.cpp moc_SQLiteDatabaseManager.cpp moc_SQLiteManagerMigration.cpp moc_SystemConnection.cpp moc_SystemRepository.cpp moc_TableManager.cpp moc_DatabaseManager.cpp moc_SimpleParamManager.cpp moc_LogHandler.cpp moc_LogThread.cpp moc_Application.cpp moc_ThreadManager.cpp moc_MVCManager.cpp moc_BaseController.cpp moc_BaseModel.cpp moc_BaseView.cpp moc_ServiceBus.cpp moc_PluginManager.cpp moc_OscilloscopeManager.cpp moc_StepSequenceManager.cpp moc_StepManager.cpp moc_SystemStateManager.cpp moc_StationStateManager.cpp moc_FlowExecutor.cpp moc_AlarmManager.cpp moc_RecipeManager.cpp moc_StationGroupExecutor.cpp moc_MotionHandlerBridge.cpp moc_SimulationEngine.cpp moc_TaskEngine.cpp moc_TriggerManager.cpp moc_TaskEngineService.cpp moc_OscilloscopeWidget.cpp moc_StepQueueWidget.cpp moc_StatusManagerWidget.cpp moc_DebugTerminal.cpp moc_FlowEditorWidget.cpp moc_FlowBaseNodeModel.cpp moc_MoveAbsNodeModel.cpp moc_MoveRelNodeModel.cpp moc_JogNodeModel.cpp moc_HomingNodeModel.cpp moc_IOOutputNodeModel.cpp moc_IOInputNodeModel.cpp moc_CylinderCtrlNodeModel.cpp moc_SensorWaitNodeModel.cpp moc_CameraTriggerNodeModel.cpp moc_WaitTimeNodeModel.cpp moc_CallStationNodeModel.cpp moc_ConditionNodeModel.cpp moc_ForLoopNodeModel.cpp moc_WhileLoopNodeModel.cpp moc_ScriptNodeModel.cpp moc_AlarmPanelWidget.cpp moc_RecipeEditorWidget.cpp moc_StationDashboardWidget.cpp moc_StationConfigDialog.cpp moc_RunControlPanel.cpp moc_LogManager.cpp moc_DataFlowManager.cpp moc_PlcDataRepository.cpp
+	-$(DEL_FILE) moc_Connection.cpp moc_ConnectionGraphicsObject.cpp moc_FlowScene.cpp moc_FlowView.cpp moc_Node.cpp moc_NodeDataModel.cpp moc_NodeGraphicsObject.cpp moc_mainwindow.cpp moc_motioncontroller.cpp moc_configmanager.cpp moc_qcustomplot.cpp moc_sqlitemanager.cpp moc_sqlite.cpp moc_systemsettings.cpp moc_SQLiteConnection.cpp moc_SQLiteConnectionFactory.cpp moc_SQLiteDatabaseManager.cpp moc_SQLiteManagerMigration.cpp moc_SystemConnection.cpp moc_SystemRepository.cpp moc_TableManager.cpp moc_DatabaseManager.cpp moc_SimpleParamManager.cpp moc_LogHandler.cpp moc_LogThread.cpp moc_Application.cpp moc_ThreadManager.cpp moc_BaseController.cpp moc_BaseModel.cpp moc_BaseView.cpp moc_StationModel.cpp moc_StationController.cpp moc_MVCManager.cpp moc_ServiceBus.cpp moc_PluginManager.cpp moc_OscilloscopeManager.cpp moc_StepSequenceManager.cpp moc_StepManager.cpp moc_SystemStateManager.cpp moc_StationStateManager.cpp moc_FlowExecutor.cpp moc_AlarmManager.cpp moc_RecipeManager.cpp moc_StationGroupExecutor.cpp moc_MotionHandlerBridge.cpp moc_SimulationEngine.cpp moc_TaskEngine.cpp moc_TriggerManager.cpp moc_TaskEngineService.cpp moc_CommandRouter.cpp moc_OscilloscopeWidget.cpp moc_StepQueueWidget.cpp moc_StatusManagerWidget.cpp moc_DebugTerminal.cpp moc_FlowEditorWidget.cpp moc_StationTreeWidget.cpp moc_MultiStationFlowEditor.cpp moc_StationDashboardWidget.cpp moc_FlowBaseNodeModel.cpp moc_MoveAbsNodeModel.cpp moc_MoveRelNodeModel.cpp moc_JogNodeModel.cpp moc_HomingNodeModel.cpp moc_IOOutputNodeModel.cpp moc_IOInputNodeModel.cpp moc_CylinderCtrlNodeModel.cpp moc_SensorWaitNodeModel.cpp moc_CameraTriggerNodeModel.cpp moc_WaitTimeNodeModel.cpp moc_CallStationNodeModel.cpp moc_ConditionNodeModel.cpp moc_ForLoopNodeModel.cpp moc_WhileLoopNodeModel.cpp moc_ScriptNodeModel.cpp moc_AlarmPanelWidget.cpp moc_RecipeEditorWidget.cpp moc_StationConfigDialog.cpp moc_RunControlPanel.cpp moc_LogManager.cpp moc_DataFlowManager.cpp moc_PlcDataRepository.cpp
 moc_Connection.cpp: libs/NodeEditor/include/nodes/internal/Connection.hpp \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QObject \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobject.h \
@@ -4213,126 +4248,6 @@ moc_ThreadManager.cpp: framework/Core/ThreadManager.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/bin/moc.exe
 	C:\Qt\Qt5.14.0\5.14.0\mingw73_32\bin\moc.exe $(DEFINES) --include C:/Project/A02_QTProject/Aeterna/260510/Aeterna/moc_predefs.h -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/mkspecs/win32-g++ -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include/nodes/internal -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/dll64 -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/sql -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/util -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/framework -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/framework/Core -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/core -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/shared -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/ui/models -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtPrintSupport -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtANGLE -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtSql -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtNetwork -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtConcurrent -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore -IC:/Strawberry/c/lib/gcc/i686-w64-mingw32/4.9.2/include -IC:/Strawberry/c/include -IC:/Strawberry/c/lib/gcc/i686-w64-mingw32/4.9.2/include-fixed -IC:/Strawberry/c/i686-w64-mingw32/include -IC:/Strawberry/c/i686-w64-mingw32/include/c++ -IC:/Strawberry/c/i686-w64-mingw32/include/c++/i686-w64-mingw32 -IC:/Strawberry/c/i686-w64-mingw32/include/c++/backward framework\Core\ThreadManager.h -o moc_ThreadManager.cpp
 
-moc_MVCManager.cpp: framework/MVC/MVCManager.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QObject \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobject.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobjectdefs.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qnamespace.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qglobal.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qconfig-bootstrapped.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qconfig.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtcore-config.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsystemdetection.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qprocessordetection.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcompilerdetection.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtypeinfo.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsysinfo.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlogging.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qflags.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbasicatomic.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_bootstrap.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qgenericatomic.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_cxx11.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_msvc.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qglobalstatic.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmutex.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qnumeric.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qversiontagging.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobjectdefs_impl.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstring.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qchar.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbytearray.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qrefcount.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qarraydata.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringliteral.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringalgorithms.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringview.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringbuilder.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlist.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qalgorithms.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qiterator.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qhashfunctions.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qpair.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvector.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontainertools_impl.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qpoint.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbytearraylist.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringlist.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qregexp.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringmatcher.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcoreevent.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qscopedpointer.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmetatype.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvarlengtharray.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontainerfwd.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobject_impl.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMap \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmap.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qdebug.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qhash.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtextstream.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qiodevice.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlocale.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvariant.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qshareddata.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qset.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontiguouscache.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer_impl.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QString \
-		framework/MVC/BaseModel.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVariant \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMutex \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QTimer \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtimer.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbasictimer.h \
-		framework/MVC/BaseView.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QWidget \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qwidget.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtwidgetsglobal.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtguiglobal.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtgui-config.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtwidgets-config.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qwindowdefs.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qwindowdefs_win.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmargins.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpaintdevice.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qrect.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsize.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpalette.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qcolor.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qrgb.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qrgba64.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qbrush.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qmatrix.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpolygon.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qregion.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qdatastream.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qline.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtransform.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpainterpath.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qimage.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpixelformat.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpixmap.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qfont.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qfontmetrics.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qfontinfo.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qsizepolicy.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qcursor.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qkeysequence.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qevent.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qurl.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qurlquery.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qfile.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qfiledevice.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qvector2d.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtouchdevice.h \
-		framework/MVC/BaseController.h \
-		moc_predefs.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/bin/moc.exe
-	C:\Qt\Qt5.14.0\5.14.0\mingw73_32\bin\moc.exe $(DEFINES) --include C:/Project/A02_QTProject/Aeterna/260510/Aeterna/moc_predefs.h -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/mkspecs/win32-g++ -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include/nodes/internal -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/dll64 -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/sql -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/util -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/framework -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/framework/Core -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/core -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/shared -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/ui/models -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtPrintSupport -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtANGLE -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtSql -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtNetwork -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtConcurrent -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore -IC:/Strawberry/c/lib/gcc/i686-w64-mingw32/4.9.2/include -IC:/Strawberry/c/include -IC:/Strawberry/c/lib/gcc/i686-w64-mingw32/4.9.2/include-fixed -IC:/Strawberry/c/i686-w64-mingw32/include -IC:/Strawberry/c/i686-w64-mingw32/include/c++ -IC:/Strawberry/c/i686-w64-mingw32/include/c++/i686-w64-mingw32 -IC:/Strawberry/c/i686-w64-mingw32/include/c++/backward framework\MVC\MVCManager.h -o moc_MVCManager.cpp
-
 moc_BaseController.cpp: framework/MVC/BaseController.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QObject \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobject.h \
@@ -4597,6 +4512,296 @@ moc_BaseView.cpp: framework/MVC/BaseView.h \
 		moc_predefs.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/bin/moc.exe
 	C:\Qt\Qt5.14.0\5.14.0\mingw73_32\bin\moc.exe $(DEFINES) --include C:/Project/A02_QTProject/Aeterna/260510/Aeterna/moc_predefs.h -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/mkspecs/win32-g++ -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include/nodes/internal -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/dll64 -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/sql -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/util -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/framework -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/framework/Core -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/core -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/shared -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/ui/models -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtPrintSupport -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtANGLE -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtSql -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtNetwork -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtConcurrent -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore -IC:/Strawberry/c/lib/gcc/i686-w64-mingw32/4.9.2/include -IC:/Strawberry/c/include -IC:/Strawberry/c/lib/gcc/i686-w64-mingw32/4.9.2/include-fixed -IC:/Strawberry/c/i686-w64-mingw32/include -IC:/Strawberry/c/i686-w64-mingw32/include/c++ -IC:/Strawberry/c/i686-w64-mingw32/include/c++/i686-w64-mingw32 -IC:/Strawberry/c/i686-w64-mingw32/include/c++/backward framework\MVC\BaseView.h -o moc_BaseView.cpp
+
+moc_StationModel.cpp: framework/MVC/StationModel.h \
+		framework/MVC/BaseModel.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QObject \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobject.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobjectdefs.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qnamespace.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qglobal.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qconfig-bootstrapped.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qconfig.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtcore-config.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsystemdetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qprocessordetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcompilerdetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtypeinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsysinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlogging.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qflags.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbasicatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_bootstrap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qgenericatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_cxx11.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_msvc.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qglobalstatic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmutex.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qnumeric.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qversiontagging.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobjectdefs_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstring.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qchar.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbytearray.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qrefcount.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qarraydata.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringliteral.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringalgorithms.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringview.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringbuilder.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qalgorithms.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qiterator.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qhashfunctions.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qpair.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvector.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontainertools_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qpoint.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbytearraylist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringlist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qregexp.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringmatcher.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcoreevent.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qscopedpointer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmetatype.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvarlengtharray.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontainerfwd.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobject_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVariant \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvariant.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qdebug.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qhash.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtextstream.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qiodevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlocale.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qshareddata.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qset.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontiguouscache.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMap \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMutex \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QTimer \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtimer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbasictimer.h \
+		core/PackMLStateMachine.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QString \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QList \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVariantMap \
+		moc_predefs.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/bin/moc.exe
+	C:\Qt\Qt5.14.0\5.14.0\mingw73_32\bin\moc.exe $(DEFINES) --include C:/Project/A02_QTProject/Aeterna/260510/Aeterna/moc_predefs.h -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/mkspecs/win32-g++ -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include/nodes/internal -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/dll64 -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/sql -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/util -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/framework -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/framework/Core -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/core -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/shared -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/ui/models -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtPrintSupport -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtANGLE -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtSql -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtNetwork -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtConcurrent -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore -IC:/Strawberry/c/lib/gcc/i686-w64-mingw32/4.9.2/include -IC:/Strawberry/c/include -IC:/Strawberry/c/lib/gcc/i686-w64-mingw32/4.9.2/include-fixed -IC:/Strawberry/c/i686-w64-mingw32/include -IC:/Strawberry/c/i686-w64-mingw32/include/c++ -IC:/Strawberry/c/i686-w64-mingw32/include/c++/i686-w64-mingw32 -IC:/Strawberry/c/i686-w64-mingw32/include/c++/backward framework\MVC\StationModel.h -o moc_StationModel.cpp
+
+moc_StationController.cpp: framework/MVC/StationController.h \
+		framework/MVC/BaseController.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QObject \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobject.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobjectdefs.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qnamespace.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qglobal.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qconfig-bootstrapped.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qconfig.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtcore-config.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsystemdetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qprocessordetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcompilerdetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtypeinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsysinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlogging.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qflags.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbasicatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_bootstrap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qgenericatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_cxx11.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_msvc.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qglobalstatic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmutex.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qnumeric.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qversiontagging.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobjectdefs_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstring.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qchar.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbytearray.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qrefcount.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qarraydata.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringliteral.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringalgorithms.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringview.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringbuilder.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qalgorithms.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qiterator.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qhashfunctions.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qpair.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvector.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontainertools_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qpoint.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbytearraylist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringlist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qregexp.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringmatcher.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcoreevent.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qscopedpointer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmetatype.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvarlengtharray.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontainerfwd.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobject_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVariant \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvariant.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qdebug.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qhash.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtextstream.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qiodevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlocale.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qshareddata.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qset.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontiguouscache.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMap \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QTimer \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtimer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbasictimer.h \
+		framework/MVC/StationModel.h \
+		framework/MVC/BaseModel.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMutex \
+		core/PackMLStateMachine.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QString \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QList \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVariantMap \
+		core/StationGroupExecutor.h \
+		core/StationDef.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QUuid \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/quuid.h \
+		core/AlarmDefs.h \
+		core/AtomicChannelTable.h \
+		moc_predefs.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/bin/moc.exe
+	C:\Qt\Qt5.14.0\5.14.0\mingw73_32\bin\moc.exe $(DEFINES) --include C:/Project/A02_QTProject/Aeterna/260510/Aeterna/moc_predefs.h -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/mkspecs/win32-g++ -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include/nodes/internal -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/dll64 -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/sql -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/util -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/framework -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/framework/Core -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/core -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/shared -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/ui/models -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtPrintSupport -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtANGLE -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtSql -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtNetwork -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtConcurrent -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore -IC:/Strawberry/c/lib/gcc/i686-w64-mingw32/4.9.2/include -IC:/Strawberry/c/include -IC:/Strawberry/c/lib/gcc/i686-w64-mingw32/4.9.2/include-fixed -IC:/Strawberry/c/i686-w64-mingw32/include -IC:/Strawberry/c/i686-w64-mingw32/include/c++ -IC:/Strawberry/c/i686-w64-mingw32/include/c++/i686-w64-mingw32 -IC:/Strawberry/c/i686-w64-mingw32/include/c++/backward framework\MVC\StationController.h -o moc_StationController.cpp
+
+moc_MVCManager.cpp: framework/MVC/MVCManager.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QObject \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobject.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobjectdefs.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qnamespace.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qglobal.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qconfig-bootstrapped.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qconfig.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtcore-config.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsystemdetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qprocessordetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcompilerdetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtypeinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsysinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlogging.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qflags.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbasicatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_bootstrap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qgenericatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_cxx11.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_msvc.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qglobalstatic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmutex.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qnumeric.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qversiontagging.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobjectdefs_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstring.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qchar.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbytearray.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qrefcount.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qarraydata.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringliteral.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringalgorithms.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringview.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringbuilder.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qalgorithms.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qiterator.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qhashfunctions.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qpair.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvector.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontainertools_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qpoint.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbytearraylist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringlist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qregexp.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringmatcher.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcoreevent.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qscopedpointer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmetatype.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvarlengtharray.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontainerfwd.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobject_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMap \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qdebug.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qhash.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtextstream.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qiodevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlocale.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvariant.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qshareddata.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qset.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontiguouscache.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QString \
+		framework/MVC/BaseModel.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVariant \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMutex \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QTimer \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtimer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbasictimer.h \
+		framework/MVC/BaseView.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QWidget \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qwidget.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtwidgetsglobal.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtguiglobal.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtgui-config.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtwidgets-config.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qwindowdefs.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qwindowdefs_win.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmargins.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpaintdevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qrect.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsize.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpalette.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qcolor.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qrgb.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qrgba64.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qbrush.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qmatrix.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpolygon.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qregion.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qdatastream.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qline.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtransform.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpainterpath.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qimage.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpixelformat.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpixmap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qfont.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qfontmetrics.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qfontinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qsizepolicy.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qcursor.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qkeysequence.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qevent.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qurl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qurlquery.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qfile.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qfiledevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qvector2d.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtouchdevice.h \
+		framework/MVC/BaseController.h \
+		moc_predefs.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/bin/moc.exe
+	C:\Qt\Qt5.14.0\5.14.0\mingw73_32\bin\moc.exe $(DEFINES) --include C:/Project/A02_QTProject/Aeterna/260510/Aeterna/moc_predefs.h -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/mkspecs/win32-g++ -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include/nodes/internal -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/dll64 -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/sql -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/util -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/framework -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/framework/Core -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/core -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/shared -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/ui/models -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtPrintSupport -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtANGLE -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtSql -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtNetwork -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtConcurrent -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore -IC:/Strawberry/c/lib/gcc/i686-w64-mingw32/4.9.2/include -IC:/Strawberry/c/include -IC:/Strawberry/c/lib/gcc/i686-w64-mingw32/4.9.2/include-fixed -IC:/Strawberry/c/i686-w64-mingw32/include -IC:/Strawberry/c/i686-w64-mingw32/include/c++ -IC:/Strawberry/c/i686-w64-mingw32/include/c++/i686-w64-mingw32 -IC:/Strawberry/c/i686-w64-mingw32/include/c++/backward framework\MVC\MVCManager.h -o moc_MVCManager.cpp
 
 moc_ServiceBus.cpp: core/ServiceBus.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QObject \
@@ -5234,7 +5439,6 @@ moc_FlowExecutor.cpp: core/FlowExecutor.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QPointF \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVariantMap \
 		core/PackMLStateMachine.h \
-		core/StationStateManager.h \
 		core/SPSCRingBuffer.h \
 		moc_predefs.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/bin/moc.exe
@@ -5474,14 +5678,15 @@ moc_StationGroupExecutor.cpp: core/StationGroupExecutor.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer_impl.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMutex \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QList \
 		core/StationDef.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QString \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QList \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVariant \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QUuid \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/quuid.h \
 		core/AlarmDefs.h \
 		core/AtomicChannelTable.h \
+		core/PackMLStateMachine.h \
 		moc_predefs.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/bin/moc.exe
 	C:\Qt\Qt5.14.0\5.14.0\mingw73_32\bin\moc.exe $(DEFINES) --include C:/Project/A02_QTProject/Aeterna/260510/Aeterna/moc_predefs.h -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/mkspecs/win32-g++ -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include/nodes/internal -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/dll64 -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/sql -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/util -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/framework -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/framework/Core -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/core -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/shared -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/ui/models -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtPrintSupport -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtANGLE -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtSql -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtNetwork -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtConcurrent -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore -IC:/Strawberry/c/lib/gcc/i686-w64-mingw32/4.9.2/include -IC:/Strawberry/c/include -IC:/Strawberry/c/lib/gcc/i686-w64-mingw32/4.9.2/include-fixed -IC:/Strawberry/c/i686-w64-mingw32/include -IC:/Strawberry/c/i686-w64-mingw32/include/c++ -IC:/Strawberry/c/i686-w64-mingw32/include/c++/i686-w64-mingw32 -IC:/Strawberry/c/i686-w64-mingw32/include/c++/backward core\StationGroupExecutor.h -o moc_StationGroupExecutor.cpp
@@ -5758,10 +5963,13 @@ moc_TaskEngine.cpp: core/TaskEngine.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVector \
 		core/FlowGraph.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QPointF \
-		core/TriggerManager.h \
+		core/FlowExecutor.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QTimer \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtimer.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbasictimer.h \
+		core/PackMLStateMachine.h \
+		core/SPSCRingBuffer.h \
+		core/TriggerManager.h \
 		moc_predefs.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/bin/moc.exe
 	C:\Qt\Qt5.14.0\5.14.0\mingw73_32\bin\moc.exe $(DEFINES) --include C:/Project/A02_QTProject/Aeterna/260510/Aeterna/moc_predefs.h -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/mkspecs/win32-g++ -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include/nodes/internal -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/dll64 -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/sql -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/util -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/framework -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/framework/Core -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/core -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/shared -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/ui/models -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtPrintSupport -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtANGLE -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtSql -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtNetwork -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtConcurrent -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore -IC:/Strawberry/c/lib/gcc/i686-w64-mingw32/4.9.2/include -IC:/Strawberry/c/include -IC:/Strawberry/c/lib/gcc/i686-w64-mingw32/4.9.2/include-fixed -IC:/Strawberry/c/i686-w64-mingw32/include -IC:/Strawberry/c/i686-w64-mingw32/include/c++ -IC:/Strawberry/c/i686-w64-mingw32/include/c++/i686-w64-mingw32 -IC:/Strawberry/c/i686-w64-mingw32/include/c++/backward core\TaskEngine.h -o moc_TaskEngine.cpp
@@ -5930,13 +6138,90 @@ moc_TaskEngineService.cpp: core/TaskEngineService.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVector \
 		core/FlowGraph.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QPointF \
-		core/TriggerManager.h \
+		core/FlowExecutor.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QTimer \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtimer.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbasictimer.h \
+		core/PackMLStateMachine.h \
+		core/SPSCRingBuffer.h \
+		core/TriggerManager.h \
 		moc_predefs.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/bin/moc.exe
 	C:\Qt\Qt5.14.0\5.14.0\mingw73_32\bin\moc.exe $(DEFINES) --include C:/Project/A02_QTProject/Aeterna/260510/Aeterna/moc_predefs.h -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/mkspecs/win32-g++ -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include/nodes/internal -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/dll64 -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/sql -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/util -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/framework -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/framework/Core -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/core -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/shared -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/ui/models -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtPrintSupport -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtANGLE -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtSql -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtNetwork -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtConcurrent -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore -IC:/Strawberry/c/lib/gcc/i686-w64-mingw32/4.9.2/include -IC:/Strawberry/c/include -IC:/Strawberry/c/lib/gcc/i686-w64-mingw32/4.9.2/include-fixed -IC:/Strawberry/c/i686-w64-mingw32/include -IC:/Strawberry/c/i686-w64-mingw32/include/c++ -IC:/Strawberry/c/i686-w64-mingw32/include/c++/i686-w64-mingw32 -IC:/Strawberry/c/i686-w64-mingw32/include/c++/backward core\TaskEngineService.h -o moc_TaskEngineService.cpp
+
+moc_CommandRouter.cpp: core/CommandRouter.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QObject \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobject.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobjectdefs.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qnamespace.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qglobal.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qconfig-bootstrapped.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qconfig.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtcore-config.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsystemdetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qprocessordetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcompilerdetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtypeinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsysinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlogging.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qflags.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbasicatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_bootstrap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qgenericatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_cxx11.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_msvc.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qglobalstatic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmutex.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qnumeric.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qversiontagging.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobjectdefs_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstring.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qchar.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbytearray.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qrefcount.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qarraydata.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringliteral.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringalgorithms.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringview.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringbuilder.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qalgorithms.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qiterator.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qhashfunctions.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qpair.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvector.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontainertools_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qpoint.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbytearraylist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringlist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qregexp.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringmatcher.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcoreevent.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qscopedpointer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmetatype.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvarlengtharray.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontainerfwd.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobject_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QString \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVariantMap \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvariant.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qdebug.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qhash.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtextstream.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qiodevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlocale.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qshareddata.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qset.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontiguouscache.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer_impl.h \
+		core/PackMLStateMachine.h \
+		core/SystemState.h \
+		moc_predefs.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/bin/moc.exe
+	C:\Qt\Qt5.14.0\5.14.0\mingw73_32\bin\moc.exe $(DEFINES) --include C:/Project/A02_QTProject/Aeterna/260510/Aeterna/moc_predefs.h -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/mkspecs/win32-g++ -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include/nodes/internal -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/dll64 -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/sql -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/util -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/framework -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/framework/Core -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/core -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/shared -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/ui/models -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtPrintSupport -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtANGLE -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtSql -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtNetwork -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtConcurrent -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore -IC:/Strawberry/c/lib/gcc/i686-w64-mingw32/4.9.2/include -IC:/Strawberry/c/include -IC:/Strawberry/c/lib/gcc/i686-w64-mingw32/4.9.2/include-fixed -IC:/Strawberry/c/i686-w64-mingw32/include -IC:/Strawberry/c/i686-w64-mingw32/include/c++ -IC:/Strawberry/c/i686-w64-mingw32/include/c++/i686-w64-mingw32 -IC:/Strawberry/c/i686-w64-mingw32/include/c++/backward core\CommandRouter.h -o moc_CommandRouter.cpp
 
 moc_OscilloscopeWidget.cpp: ui/OscilloscopeWidget.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QWidget \
@@ -6684,6 +6969,523 @@ moc_FlowEditorWidget.cpp: ui/FlowEditorWidget.h \
 		moc_predefs.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/bin/moc.exe
 	C:\Qt\Qt5.14.0\5.14.0\mingw73_32\bin\moc.exe $(DEFINES) --include C:/Project/A02_QTProject/Aeterna/260510/Aeterna/moc_predefs.h -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/mkspecs/win32-g++ -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include/nodes/internal -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/dll64 -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/sql -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/util -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/framework -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/framework/Core -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/core -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/shared -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/ui/models -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtPrintSupport -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtANGLE -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtSql -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtNetwork -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtConcurrent -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore -IC:/Strawberry/c/lib/gcc/i686-w64-mingw32/4.9.2/include -IC:/Strawberry/c/include -IC:/Strawberry/c/lib/gcc/i686-w64-mingw32/4.9.2/include-fixed -IC:/Strawberry/c/i686-w64-mingw32/include -IC:/Strawberry/c/i686-w64-mingw32/include/c++ -IC:/Strawberry/c/i686-w64-mingw32/include/c++/i686-w64-mingw32 -IC:/Strawberry/c/i686-w64-mingw32/include/c++/backward ui\FlowEditorWidget.h -o moc_FlowEditorWidget.cpp
+
+moc_StationTreeWidget.cpp: ui/StationTreeWidget.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QWidget \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qwidget.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtwidgetsglobal.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtguiglobal.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qglobal.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qconfig-bootstrapped.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qconfig.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtcore-config.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsystemdetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qprocessordetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcompilerdetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtypeinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsysinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlogging.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qflags.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbasicatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_bootstrap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qgenericatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_cxx11.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_msvc.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qglobalstatic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmutex.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qnumeric.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qversiontagging.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtgui-config.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtwidgets-config.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qwindowdefs.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobjectdefs.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qnamespace.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobjectdefs_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qwindowdefs_win.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobject.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstring.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qchar.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbytearray.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qrefcount.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qarraydata.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringliteral.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringalgorithms.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringview.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringbuilder.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qalgorithms.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qiterator.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qhashfunctions.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qpair.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvector.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontainertools_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qpoint.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbytearraylist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringlist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qregexp.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringmatcher.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcoreevent.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qscopedpointer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmetatype.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvarlengtharray.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontainerfwd.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobject_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmargins.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpaintdevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qrect.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsize.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpalette.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qcolor.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qrgb.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qrgba64.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qbrush.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qmatrix.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpolygon.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qregion.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qdatastream.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qiodevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qline.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtransform.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpainterpath.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qimage.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpixelformat.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpixmap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qshareddata.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qhash.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qfont.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qfontmetrics.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qfontinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qsizepolicy.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qcursor.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qkeysequence.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qevent.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvariant.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qdebug.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtextstream.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlocale.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qset.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontiguouscache.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qurl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qurlquery.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qfile.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qfiledevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qvector2d.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtouchdevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QTreeWidget \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtreewidget.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtreeview.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractitemview.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractscrollarea.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qframe.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qabstractitemmodel.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qitemselectionmodel.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractitemdelegate.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qstyleoption.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractspinbox.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qvalidator.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qregularexpression.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qicon.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qslider.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractslider.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qstyle.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtabbar.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtabwidget.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qrubberband.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtreewidgetitemiterator.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QTreeWidgetItem \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QVBoxLayout \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qboxlayout.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qlayout.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qlayoutitem.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qgridlayout.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QHBoxLayout \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QPushButton \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qpushbutton.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractbutton.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QMenu \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qmenu.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qaction.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qactiongroup.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QInputDialog \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qinputdialog.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qlineedit.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtextcursor.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtextformat.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpen.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtextoption.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qdialog.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QMessageBox \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qmessagebox.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/QDragEnterEvent \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/QDropEvent \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMimeData \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmimedata.h \
+		moc_predefs.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/bin/moc.exe
+	C:\Qt\Qt5.14.0\5.14.0\mingw73_32\bin\moc.exe $(DEFINES) --include C:/Project/A02_QTProject/Aeterna/260510/Aeterna/moc_predefs.h -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/mkspecs/win32-g++ -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include/nodes/internal -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/dll64 -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/sql -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/util -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/framework -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/framework/Core -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/core -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/shared -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/ui/models -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtPrintSupport -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtANGLE -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtSql -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtNetwork -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtConcurrent -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore -IC:/Strawberry/c/lib/gcc/i686-w64-mingw32/4.9.2/include -IC:/Strawberry/c/include -IC:/Strawberry/c/lib/gcc/i686-w64-mingw32/4.9.2/include-fixed -IC:/Strawberry/c/i686-w64-mingw32/include -IC:/Strawberry/c/i686-w64-mingw32/include/c++ -IC:/Strawberry/c/i686-w64-mingw32/include/c++/i686-w64-mingw32 -IC:/Strawberry/c/i686-w64-mingw32/include/c++/backward ui\StationTreeWidget.h -o moc_StationTreeWidget.cpp
+
+moc_MultiStationFlowEditor.cpp: ui/MultiStationFlowEditor.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QWidget \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qwidget.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtwidgetsglobal.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtguiglobal.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qglobal.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qconfig-bootstrapped.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qconfig.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtcore-config.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsystemdetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qprocessordetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcompilerdetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtypeinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsysinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlogging.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qflags.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbasicatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_bootstrap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qgenericatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_cxx11.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_msvc.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qglobalstatic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmutex.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qnumeric.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qversiontagging.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtgui-config.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtwidgets-config.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qwindowdefs.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobjectdefs.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qnamespace.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobjectdefs_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qwindowdefs_win.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobject.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstring.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qchar.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbytearray.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qrefcount.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qarraydata.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringliteral.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringalgorithms.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringview.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringbuilder.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qalgorithms.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qiterator.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qhashfunctions.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qpair.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvector.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontainertools_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qpoint.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbytearraylist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringlist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qregexp.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringmatcher.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcoreevent.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qscopedpointer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmetatype.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvarlengtharray.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontainerfwd.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobject_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmargins.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpaintdevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qrect.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsize.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpalette.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qcolor.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qrgb.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qrgba64.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qbrush.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qmatrix.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpolygon.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qregion.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qdatastream.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qiodevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qline.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtransform.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpainterpath.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qimage.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpixelformat.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpixmap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qshareddata.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qhash.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qfont.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qfontmetrics.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qfontinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qsizepolicy.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qcursor.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qkeysequence.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qevent.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvariant.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qdebug.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtextstream.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlocale.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qset.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontiguouscache.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qurl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qurlquery.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qfile.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qfiledevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qvector2d.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtouchdevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QSplitter \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qsplitter.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qframe.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QVBoxLayout \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qboxlayout.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qlayout.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qlayoutitem.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qgridlayout.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QHBoxLayout \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QLabel \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qlabel.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QStackedWidget \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qstackedwidget.h \
+		ui/StationTreeWidget.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QTreeWidget \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtreewidget.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtreeview.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractitemview.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractscrollarea.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qabstractitemmodel.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qitemselectionmodel.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractitemdelegate.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qstyleoption.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractspinbox.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qvalidator.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qregularexpression.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qicon.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qslider.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractslider.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qstyle.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtabbar.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtabwidget.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qrubberband.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtreewidgetitemiterator.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QTreeWidgetItem \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QPushButton \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qpushbutton.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractbutton.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QMenu \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qmenu.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qaction.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qactiongroup.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QInputDialog \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qinputdialog.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qlineedit.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtextcursor.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtextformat.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpen.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtextoption.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qdialog.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QMessageBox \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qmessagebox.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/QDragEnterEvent \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/QDropEvent \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMimeData \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmimedata.h \
+		ui/FlowEditorWidget.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QTabWidget \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QListWidget \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qlistwidget.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qlistview.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QLineEdit \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QFileDialog \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qfiledialog.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qdir.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qfileinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QFile \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QJsonDocument \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qjsondocument.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qjsonvalue.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QJsonObject \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qjsonobject.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QJsonArray \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qjsonarray.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/QDrag \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qdrag.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QApplication \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qapplication.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcoreapplication.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qeventloop.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qdesktopwidget.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qguiapplication.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qinputmethod.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QComboBox \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qcombobox.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMap \
+		moc_predefs.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/bin/moc.exe
+	C:\Qt\Qt5.14.0\5.14.0\mingw73_32\bin\moc.exe $(DEFINES) --include C:/Project/A02_QTProject/Aeterna/260510/Aeterna/moc_predefs.h -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/mkspecs/win32-g++ -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include/nodes/internal -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/dll64 -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/sql -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/util -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/framework -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/framework/Core -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/core -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/shared -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/ui/models -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtPrintSupport -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtANGLE -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtSql -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtNetwork -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtConcurrent -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore -IC:/Strawberry/c/lib/gcc/i686-w64-mingw32/4.9.2/include -IC:/Strawberry/c/include -IC:/Strawberry/c/lib/gcc/i686-w64-mingw32/4.9.2/include-fixed -IC:/Strawberry/c/i686-w64-mingw32/include -IC:/Strawberry/c/i686-w64-mingw32/include/c++ -IC:/Strawberry/c/i686-w64-mingw32/include/c++/i686-w64-mingw32 -IC:/Strawberry/c/i686-w64-mingw32/include/c++/backward ui\MultiStationFlowEditor.h -o moc_MultiStationFlowEditor.cpp
+
+moc_StationDashboardWidget.cpp: ui/StationDashboardWidget.h \
+		framework/MVC/BaseView.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QWidget \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qwidget.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtwidgetsglobal.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtguiglobal.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qglobal.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qconfig-bootstrapped.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qconfig.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtcore-config.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsystemdetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qprocessordetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcompilerdetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtypeinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsysinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlogging.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qflags.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbasicatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_bootstrap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qgenericatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_cxx11.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_msvc.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qglobalstatic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmutex.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qnumeric.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qversiontagging.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtgui-config.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtwidgets-config.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qwindowdefs.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobjectdefs.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qnamespace.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobjectdefs_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qwindowdefs_win.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobject.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstring.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qchar.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbytearray.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qrefcount.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qarraydata.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringliteral.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringalgorithms.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringview.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringbuilder.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qalgorithms.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qiterator.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qhashfunctions.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qpair.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvector.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontainertools_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qpoint.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbytearraylist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringlist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qregexp.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringmatcher.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcoreevent.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qscopedpointer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmetatype.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvarlengtharray.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontainerfwd.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobject_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmargins.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpaintdevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qrect.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsize.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpalette.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qcolor.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qrgb.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qrgba64.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qbrush.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qmatrix.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpolygon.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qregion.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qdatastream.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qiodevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qline.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtransform.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpainterpath.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qimage.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpixelformat.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpixmap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qshareddata.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qhash.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qfont.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qfontmetrics.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qfontinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qsizepolicy.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qcursor.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qkeysequence.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qevent.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvariant.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qdebug.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtextstream.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlocale.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qset.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontiguouscache.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qurl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qurlquery.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qfile.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qfiledevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qvector2d.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtouchdevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVariant \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMap \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QTimer \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtimer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbasictimer.h \
+		framework/MVC/StationModel.h \
+		framework/MVC/BaseModel.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QObject \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMutex \
+		core/PackMLStateMachine.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QString \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QList \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVariantMap \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QVBoxLayout \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qboxlayout.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qlayout.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qlayoutitem.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qgridlayout.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QHBoxLayout \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QGridLayout \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QLabel \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qlabel.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qframe.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QPushButton \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qpushbutton.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractbutton.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qicon.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QLineEdit \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qlineedit.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtextcursor.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtextformat.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpen.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtextoption.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QGroupBox \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qgroupbox.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QProgressBar \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qprogressbar.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QComboBox \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qcombobox.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractitemdelegate.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qstyleoption.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractspinbox.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qvalidator.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qregularexpression.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qslider.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractslider.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qstyle.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtabbar.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtabwidget.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qrubberband.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qabstractitemmodel.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QScrollArea \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qscrollarea.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractscrollarea.h \
+		moc_predefs.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/bin/moc.exe
+	C:\Qt\Qt5.14.0\5.14.0\mingw73_32\bin\moc.exe $(DEFINES) --include C:/Project/A02_QTProject/Aeterna/260510/Aeterna/moc_predefs.h -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/mkspecs/win32-g++ -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include/nodes/internal -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/dll64 -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/sql -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/util -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/framework -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/framework/Core -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/core -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/shared -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/ui/models -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtPrintSupport -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtANGLE -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtSql -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtNetwork -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtConcurrent -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore -IC:/Strawberry/c/lib/gcc/i686-w64-mingw32/4.9.2/include -IC:/Strawberry/c/include -IC:/Strawberry/c/lib/gcc/i686-w64-mingw32/4.9.2/include-fixed -IC:/Strawberry/c/i686-w64-mingw32/include -IC:/Strawberry/c/i686-w64-mingw32/include/c++ -IC:/Strawberry/c/i686-w64-mingw32/include/c++/i686-w64-mingw32 -IC:/Strawberry/c/i686-w64-mingw32/include/c++/backward ui\StationDashboardWidget.h -o moc_StationDashboardWidget.cpp
 
 moc_FlowBaseNodeModel.cpp: ui/models/FlowBaseNodeModel.h \
 		libs/NodeEditor/include/nodes/NodeDataModel \
@@ -9551,177 +10353,6 @@ moc_RecipeEditorWidget.cpp: ui/RecipeEditorWidget.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/bin/moc.exe
 	C:\Qt\Qt5.14.0\5.14.0\mingw73_32\bin\moc.exe $(DEFINES) --include C:/Project/A02_QTProject/Aeterna/260510/Aeterna/moc_predefs.h -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/mkspecs/win32-g++ -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include/nodes/internal -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/dll64 -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/sql -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/util -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/framework -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/framework/Core -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/core -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/shared -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/ui/models -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtPrintSupport -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtANGLE -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtSql -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtNetwork -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtConcurrent -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore -IC:/Strawberry/c/lib/gcc/i686-w64-mingw32/4.9.2/include -IC:/Strawberry/c/include -IC:/Strawberry/c/lib/gcc/i686-w64-mingw32/4.9.2/include-fixed -IC:/Strawberry/c/i686-w64-mingw32/include -IC:/Strawberry/c/i686-w64-mingw32/include/c++ -IC:/Strawberry/c/i686-w64-mingw32/include/c++/i686-w64-mingw32 -IC:/Strawberry/c/i686-w64-mingw32/include/c++/backward ui\RecipeEditorWidget.h -o moc_RecipeEditorWidget.cpp
 
-moc_StationDashboardWidget.cpp: ui/StationDashboardWidget.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QWidget \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qwidget.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtwidgetsglobal.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtguiglobal.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qglobal.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qconfig-bootstrapped.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qconfig.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtcore-config.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsystemdetection.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qprocessordetection.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcompilerdetection.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtypeinfo.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsysinfo.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlogging.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qflags.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbasicatomic.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_bootstrap.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qgenericatomic.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_cxx11.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_msvc.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qglobalstatic.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmutex.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qnumeric.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qversiontagging.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtgui-config.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtwidgets-config.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qwindowdefs.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobjectdefs.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qnamespace.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobjectdefs_impl.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qwindowdefs_win.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobject.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstring.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qchar.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbytearray.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qrefcount.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qarraydata.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringliteral.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringalgorithms.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringview.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringbuilder.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlist.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qalgorithms.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qiterator.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qhashfunctions.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qpair.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvector.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontainertools_impl.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qpoint.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbytearraylist.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringlist.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qregexp.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringmatcher.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcoreevent.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qscopedpointer.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmetatype.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvarlengtharray.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontainerfwd.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobject_impl.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmargins.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpaintdevice.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qrect.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsize.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpalette.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qcolor.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qrgb.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qrgba64.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qbrush.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qmatrix.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpolygon.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qregion.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qdatastream.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qiodevice.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qline.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtransform.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpainterpath.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qimage.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpixelformat.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpixmap.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qshareddata.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qhash.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer_impl.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qfont.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qfontmetrics.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qfontinfo.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qsizepolicy.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qcursor.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qkeysequence.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qevent.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvariant.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmap.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qdebug.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtextstream.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlocale.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qset.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontiguouscache.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qurl.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qurlquery.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qfile.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qfiledevice.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qvector2d.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtouchdevice.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QTableWidget \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtablewidget.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtableview.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractitemview.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractscrollarea.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qframe.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qabstractitemmodel.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qitemselectionmodel.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractitemdelegate.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qstyleoption.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractspinbox.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qvalidator.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qregularexpression.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qicon.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qslider.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractslider.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qstyle.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtabbar.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtabwidget.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qrubberband.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QHeaderView \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qheaderview.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QVBoxLayout \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qboxlayout.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qlayout.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qlayoutitem.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qgridlayout.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QHBoxLayout \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QPushButton \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qpushbutton.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractbutton.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QLabel \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qlabel.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QTimer \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtimer.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbasictimer.h \
-		core/StationGroupExecutor.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QObject \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMap \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMutex \
-		core/StationDef.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QString \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QList \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVariant \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QUuid \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/quuid.h \
-		core/AlarmDefs.h \
-		core/AtomicChannelTable.h \
-		core/StationStateManager.h \
-		core/PackMLStateMachine.h \
-		core/FlowExecutor.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QThread \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qthread.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QWaitCondition \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qwaitcondition.h \
-		core/FlowCompiler.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QSet \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVector \
-		core/FlowGraph.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QPointF \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVariantMap \
-		core/SPSCRingBuffer.h \
-		moc_predefs.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/bin/moc.exe
-	C:\Qt\Qt5.14.0\5.14.0\mingw73_32\bin\moc.exe $(DEFINES) --include C:/Project/A02_QTProject/Aeterna/260510/Aeterna/moc_predefs.h -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/mkspecs/win32-g++ -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include/nodes/internal -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/dll64 -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/sql -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/util -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/framework -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/framework/Core -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/core -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/shared -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/ui/models -IC:/Project/A02_QTProject/Aeterna/260510/Aeterna/libs/NodeEditor/include -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtPrintSupport -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtANGLE -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtSql -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtNetwork -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtConcurrent -IC:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore -IC:/Strawberry/c/lib/gcc/i686-w64-mingw32/4.9.2/include -IC:/Strawberry/c/include -IC:/Strawberry/c/lib/gcc/i686-w64-mingw32/4.9.2/include-fixed -IC:/Strawberry/c/i686-w64-mingw32/include -IC:/Strawberry/c/i686-w64-mingw32/include/c++ -IC:/Strawberry/c/i686-w64-mingw32/include/c++/i686-w64-mingw32 -IC:/Strawberry/c/i686-w64-mingw32/include/c++/backward ui\StationDashboardWidget.h -o moc_StationDashboardWidget.cpp
-
 moc_StationConfigDialog.cpp: ui/StationConfigDialog.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QDialog \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qdialog.h \
@@ -10034,14 +10665,15 @@ moc_RunControlPanel.cpp: ui/RunControlPanel.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QObject \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMap \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMutex \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QList \
 		core/StationDef.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QString \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QList \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVariant \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QUuid \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/quuid.h \
 		core/AlarmDefs.h \
 		core/AtomicChannelTable.h \
+		core/PackMLStateMachine.h \
 		core/FlowExecutor.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QThread \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qthread.h \
@@ -10053,8 +10685,6 @@ moc_RunControlPanel.cpp: ui/RunControlPanel.h \
 		core/FlowGraph.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QPointF \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVariantMap \
-		core/PackMLStateMachine.h \
-		core/StationStateManager.h \
 		core/SPSCRingBuffer.h \
 		core/AlarmManager.h \
 		moc_predefs.h \
@@ -13559,6 +14189,8 @@ main.o: main.cpp mainwindow.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qactiongroup.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QString \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVector \
+		framework/Core/Application.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QObject \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QApplication \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qapplication.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcoreapplication.h \
@@ -13566,23 +14198,9 @@ main.o: main.cpp mainwindow.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qdesktopwidget.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qguiapplication.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qinputmethod.h \
-		util/LogHandler.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QObject \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMutex \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QQueue \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qqueue.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QThread \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qthread.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QWaitCondition \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qwaitcondition.h \
-		util/logthread.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QFile \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QDir \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qdir.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qfileinfo.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QElapsedTimer \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qelapsedtimer.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QStringList
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QMessageBox \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qmessagebox.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qdialog.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o main.o main.cpp
 
 mainwindow.o: mainwindow.cpp mainwindow.h \
@@ -13748,12 +14366,13 @@ mainwindow.o: mainwindow.cpp mainwindow.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QSpacerItem \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QVBoxLayout \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QWidget \
+		framework/Core/Application.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QObject \
 		configmanager.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVariantMap \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QDebug \
 		sql/SystemRepository.h \
 		sql/DatabaseManager.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QObject \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtSql/QSqlDatabase \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtSql/qsqldatabase.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtSql/qtsqlglobal.h \
@@ -16220,6 +16839,44 @@ Application.o: framework/Core/Application.cpp framework/Core/Application.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QSemaphore \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsemaphore.h \
 		framework/Core/DataFlowManager.h \
+		core/ServiceBus.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMutexLocker \
+		core/StationGroupExecutor.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QList \
+		core/StationDef.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QUuid \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/quuid.h \
+		core/AlarmDefs.h \
+		core/AtomicChannelTable.h \
+		core/PackMLStateMachine.h \
+		core/SystemStateManager.h \
+		core/SystemState.h \
+		core/PluginManager.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QPair \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QPluginLoader \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qpluginloader.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlibrary.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qplugin.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qpointer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qjsonobject.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qjsonvalue.h \
+		shared/IMotionEngine.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QtPlugin \
+		core/SimulationEngine.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QCoreApplication \
+		core/TrajectoryPlanner.h \
+		core/MotionHandlerBridge.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QTimer \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtimer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbasictimer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QtMath \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmath.h \
+		core/FlowCompiler.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QSet \
+		core/FlowGraph.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QPointF \
+		core/AlarmManager.h \
+		core/CommandRouter.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QStandardPaths \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstandardpaths.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o Application.o framework\Core\Application.cpp
@@ -16987,15 +17644,14 @@ StationGroupExecutor.o: core/StationGroupExecutor.cpp core/StationGroupExecutor.
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer_impl.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMutex \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QList \
 		core/StationDef.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QString \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QList \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVariant \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QUuid \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/quuid.h \
 		core/AlarmDefs.h \
 		core/AtomicChannelTable.h \
-		core/StationStateManager.h \
 		core/PackMLStateMachine.h \
 		core/FlowExecutor.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QThread \
@@ -17328,15 +17984,15 @@ ConfigLoader.o: core/ConfigLoader.cpp core/ConfigLoader.h \
 		core/StationGroupExecutor.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QObject \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMutex \
-		core/StationDef.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QList \
+		core/StationDef.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVariant \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QUuid \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/quuid.h \
 		core/AlarmDefs.h \
 		core/AtomicChannelTable.h \
-		core/StationStateManager.h \
 		core/PackMLStateMachine.h \
+		core/StationStateManager.h \
 		core/FlowExecutor.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QThread \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qthread.h \
@@ -17521,10 +18177,13 @@ TaskEngine.o: core/TaskEngine.cpp core/TaskEngine.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVector \
 		core/FlowGraph.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QPointF \
-		core/TriggerManager.h \
+		core/FlowExecutor.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QTimer \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtimer.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbasictimer.h
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbasictimer.h \
+		core/PackMLStateMachine.h \
+		core/SPSCRingBuffer.h \
+		core/TriggerManager.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o TaskEngine.o core\TaskEngine.cpp
 
 TriggerManager.o: core/TriggerManager.cpp core/TriggerManager.h \
@@ -17689,11 +18348,98 @@ TaskEngineService.o: core/TaskEngineService.cpp core/TaskEngineService.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVector \
 		core/FlowGraph.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QPointF \
-		core/TriggerManager.h \
+		core/FlowExecutor.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QTimer \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtimer.h \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbasictimer.h
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbasictimer.h \
+		core/PackMLStateMachine.h \
+		core/SPSCRingBuffer.h \
+		core/TriggerManager.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o TaskEngineService.o core\TaskEngineService.cpp
+
+CommandRouter.o: core/CommandRouter.cpp core/CommandRouter.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QObject \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobject.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobjectdefs.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qnamespace.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qglobal.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qconfig-bootstrapped.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qconfig.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtcore-config.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsystemdetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qprocessordetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcompilerdetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtypeinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsysinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlogging.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qflags.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbasicatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_bootstrap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qgenericatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_cxx11.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_msvc.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qglobalstatic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmutex.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qnumeric.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qversiontagging.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobjectdefs_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstring.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qchar.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbytearray.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qrefcount.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qarraydata.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringliteral.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringalgorithms.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringview.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringbuilder.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qalgorithms.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qiterator.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qhashfunctions.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qpair.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvector.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontainertools_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qpoint.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbytearraylist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringlist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qregexp.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringmatcher.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcoreevent.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qscopedpointer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmetatype.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvarlengtharray.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontainerfwd.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobject_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QString \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVariantMap \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvariant.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qdebug.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qhash.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtextstream.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qiodevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlocale.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qshareddata.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qset.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontiguouscache.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer_impl.h \
+		core/PackMLStateMachine.h \
+		core/SystemState.h \
+		core/SystemStateManager.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMutex \
+		core/StationGroupExecutor.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMap \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QList \
+		core/StationDef.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVariant \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QUuid \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/quuid.h \
+		core/AlarmDefs.h \
+		core/AtomicChannelTable.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QDebug
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o CommandRouter.o core\CommandRouter.cpp
 
 BaseController.o: framework/MVC/BaseController.cpp framework/MVC/BaseController.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QObject \
@@ -18001,6 +18747,172 @@ BaseView.o: framework/MVC/BaseView.cpp framework/MVC/BaseView.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMutex \
 		framework/MVC/BaseController.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o BaseView.o framework\MVC\BaseView.cpp
+
+StationModel.o: framework/MVC/StationModel.cpp framework/MVC/StationModel.h \
+		framework/MVC/BaseModel.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QObject \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobject.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobjectdefs.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qnamespace.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qglobal.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qconfig-bootstrapped.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qconfig.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtcore-config.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsystemdetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qprocessordetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcompilerdetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtypeinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsysinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlogging.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qflags.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbasicatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_bootstrap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qgenericatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_cxx11.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_msvc.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qglobalstatic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmutex.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qnumeric.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qversiontagging.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobjectdefs_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstring.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qchar.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbytearray.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qrefcount.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qarraydata.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringliteral.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringalgorithms.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringview.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringbuilder.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qalgorithms.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qiterator.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qhashfunctions.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qpair.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvector.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontainertools_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qpoint.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbytearraylist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringlist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qregexp.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringmatcher.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcoreevent.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qscopedpointer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmetatype.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvarlengtharray.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontainerfwd.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobject_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVariant \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvariant.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qdebug.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qhash.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtextstream.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qiodevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlocale.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qshareddata.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qset.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontiguouscache.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMap \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMutex \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QTimer \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtimer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbasictimer.h \
+		core/PackMLStateMachine.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QString \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QList \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVariantMap
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o StationModel.o framework\MVC\StationModel.cpp
+
+StationController.o: framework/MVC/StationController.cpp framework/MVC/StationController.h \
+		framework/MVC/BaseController.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QObject \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobject.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobjectdefs.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qnamespace.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qglobal.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qconfig-bootstrapped.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qconfig.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtcore-config.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsystemdetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qprocessordetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcompilerdetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtypeinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsysinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlogging.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qflags.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbasicatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_bootstrap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qgenericatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_cxx11.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_msvc.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qglobalstatic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmutex.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qnumeric.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qversiontagging.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobjectdefs_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstring.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qchar.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbytearray.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qrefcount.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qarraydata.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringliteral.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringalgorithms.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringview.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringbuilder.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qalgorithms.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qiterator.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qhashfunctions.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qpair.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvector.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontainertools_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qpoint.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbytearraylist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringlist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qregexp.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringmatcher.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcoreevent.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qscopedpointer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmetatype.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvarlengtharray.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontainerfwd.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobject_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVariant \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvariant.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qdebug.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qhash.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtextstream.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qiodevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlocale.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qshareddata.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qset.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontiguouscache.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMap \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QTimer \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtimer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbasictimer.h \
+		framework/MVC/StationModel.h \
+		framework/MVC/BaseModel.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMutex \
+		core/PackMLStateMachine.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QString \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QList \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVariantMap \
+		core/StationGroupExecutor.h \
+		core/StationDef.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QUuid \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/quuid.h \
+		core/AlarmDefs.h \
+		core/AtomicChannelTable.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o StationController.o framework\MVC\StationController.cpp
 
 OscilloscopeWidget.o: ui/OscilloscopeWidget.cpp ui/OscilloscopeWidget.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QWidget \
@@ -19201,26 +20113,39 @@ FlowEditorWidget.o: ui/FlowEditorWidget.cpp ui/FlowEditorWidget.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qcombobox.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMap \
 		ui/models/NodeRegistry.h \
-		libs/NodeEditor/include/nodes/FlowScene \
-		libs/NodeEditor/include/nodes/internal/FlowScene.hpp \
+		core/StationGroupExecutor.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QObject \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMutex \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QList \
+		core/StationDef.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QString \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVariant \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QUuid \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/quuid.h \
+		core/AlarmDefs.h \
+		core/AtomicChannelTable.h \
+		core/PackMLStateMachine.h \
+		core/FlowCompiler.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QSet \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVector \
+		core/FlowGraph.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QPointF \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVariantMap \
+		libs/NodeEditor/include/nodes/FlowScene \
+		libs/NodeEditor/include/nodes/internal/FlowScene.hpp \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QGraphicsScene \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qgraphicsscene.h \
 		libs/NodeEditor/include/nodes/internal/QUuidStdHash.hpp \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVariant \
 		libs/NodeEditor/include/nodes/internal/Export.hpp \
 		libs/NodeEditor/include/nodes/internal/Compiler.hpp \
 		libs/NodeEditor/include/nodes/internal/OperatingSystem.hpp \
 		libs/NodeEditor/include/nodes/internal/DataModelRegistry.hpp \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QString \
 		libs/NodeEditor/include/nodes/internal/NodeDataModel.hpp \
 		libs/NodeEditor/include/nodes/internal/PortType.hpp \
 		libs/NodeEditor/include/nodes/internal/NodeData.hpp \
 		libs/NodeEditor/include/nodes/internal/Serializable.hpp \
 		libs/NodeEditor/include/nodes/internal/NodeGeometry.hpp \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QRectF \
-		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QPointF \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/QTransform \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/QFontMetrics \
 		libs/NodeEditor/include/nodes/internal/memory.hpp \
@@ -19239,12 +20164,554 @@ FlowEditorWidget.o: ui/FlowEditorWidget.cpp ui/FlowEditorWidget.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qgraphicsview.h \
 		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qscrollarea.h \
 		libs/NodeEditor/include/nodes/DataModelRegistry \
+		libs/NodeEditor/include/nodes/Node \
+		libs/NodeEditor/include/nodes/internal/Node.hpp \
+		libs/NodeEditor/include/nodes/internal/NodeState.hpp \
+		libs/NodeEditor/include/nodes/internal/NodeGraphicsObject.hpp \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QGraphicsObject \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qgraphicsitem.h \
+		libs/NodeEditor/include/nodes/internal/Connection.hpp \
+		libs/NodeEditor/include/nodes/internal/ConnectionState.hpp \
+		libs/NodeEditor/include/nodes/internal/ConnectionGeometry.hpp \
+		libs/NodeEditor/include/nodes/internal/ConnectionGraphicsObject.hpp \
+		libs/NodeEditor/include/nodes/Connection \
 		libs/NodeEditor/include/nodes/ConnectionStyle \
 		libs/NodeEditor/include/nodes/internal/ConnectionStyle.hpp \
 		libs/NodeEditor/include/nodes/FlowViewStyle \
 		libs/NodeEditor/include/nodes/internal/FlowViewStyle.hpp \
 		libs/NodeEditor/include/nodes/NodeStyle
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o FlowEditorWidget.o ui\FlowEditorWidget.cpp
+
+StationTreeWidget.o: ui/StationTreeWidget.cpp ui/StationTreeWidget.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QWidget \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qwidget.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtwidgetsglobal.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtguiglobal.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qglobal.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qconfig-bootstrapped.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qconfig.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtcore-config.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsystemdetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qprocessordetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcompilerdetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtypeinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsysinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlogging.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qflags.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbasicatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_bootstrap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qgenericatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_cxx11.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_msvc.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qglobalstatic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmutex.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qnumeric.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qversiontagging.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtgui-config.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtwidgets-config.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qwindowdefs.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobjectdefs.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qnamespace.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobjectdefs_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qwindowdefs_win.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobject.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstring.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qchar.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbytearray.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qrefcount.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qarraydata.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringliteral.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringalgorithms.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringview.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringbuilder.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qalgorithms.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qiterator.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qhashfunctions.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qpair.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvector.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontainertools_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qpoint.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbytearraylist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringlist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qregexp.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringmatcher.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcoreevent.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qscopedpointer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmetatype.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvarlengtharray.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontainerfwd.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobject_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmargins.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpaintdevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qrect.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsize.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpalette.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qcolor.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qrgb.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qrgba64.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qbrush.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qmatrix.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpolygon.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qregion.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qdatastream.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qiodevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qline.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtransform.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpainterpath.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qimage.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpixelformat.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpixmap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qshareddata.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qhash.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qfont.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qfontmetrics.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qfontinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qsizepolicy.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qcursor.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qkeysequence.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qevent.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvariant.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qdebug.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtextstream.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlocale.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qset.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontiguouscache.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qurl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qurlquery.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qfile.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qfiledevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qvector2d.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtouchdevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QTreeWidget \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtreewidget.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtreeview.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractitemview.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractscrollarea.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qframe.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qabstractitemmodel.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qitemselectionmodel.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractitemdelegate.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qstyleoption.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractspinbox.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qvalidator.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qregularexpression.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qicon.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qslider.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractslider.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qstyle.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtabbar.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtabwidget.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qrubberband.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtreewidgetitemiterator.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QTreeWidgetItem \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QVBoxLayout \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qboxlayout.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qlayout.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qlayoutitem.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qgridlayout.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QHBoxLayout \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QPushButton \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qpushbutton.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractbutton.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QMenu \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qmenu.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qaction.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qactiongroup.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QInputDialog \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qinputdialog.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qlineedit.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtextcursor.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtextformat.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpen.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtextoption.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qdialog.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QMessageBox \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qmessagebox.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/QDragEnterEvent \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/QDropEvent \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMimeData \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmimedata.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QJsonArray \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qjsonarray.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qjsonvalue.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QJsonObject \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qjsonobject.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o StationTreeWidget.o ui\StationTreeWidget.cpp
+
+MultiStationFlowEditor.o: ui/MultiStationFlowEditor.cpp ui/MultiStationFlowEditor.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QWidget \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qwidget.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtwidgetsglobal.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtguiglobal.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qglobal.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qconfig-bootstrapped.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qconfig.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtcore-config.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsystemdetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qprocessordetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcompilerdetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtypeinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsysinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlogging.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qflags.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbasicatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_bootstrap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qgenericatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_cxx11.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_msvc.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qglobalstatic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmutex.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qnumeric.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qversiontagging.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtgui-config.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtwidgets-config.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qwindowdefs.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobjectdefs.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qnamespace.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobjectdefs_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qwindowdefs_win.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobject.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstring.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qchar.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbytearray.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qrefcount.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qarraydata.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringliteral.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringalgorithms.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringview.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringbuilder.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qalgorithms.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qiterator.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qhashfunctions.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qpair.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvector.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontainertools_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qpoint.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbytearraylist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringlist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qregexp.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringmatcher.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcoreevent.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qscopedpointer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmetatype.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvarlengtharray.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontainerfwd.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobject_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmargins.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpaintdevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qrect.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsize.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpalette.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qcolor.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qrgb.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qrgba64.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qbrush.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qmatrix.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpolygon.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qregion.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qdatastream.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qiodevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qline.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtransform.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpainterpath.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qimage.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpixelformat.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpixmap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qshareddata.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qhash.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qfont.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qfontmetrics.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qfontinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qsizepolicy.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qcursor.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qkeysequence.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qevent.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvariant.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qdebug.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtextstream.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlocale.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qset.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontiguouscache.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qurl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qurlquery.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qfile.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qfiledevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qvector2d.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtouchdevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QSplitter \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qsplitter.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qframe.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QVBoxLayout \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qboxlayout.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qlayout.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qlayoutitem.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qgridlayout.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QHBoxLayout \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QLabel \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qlabel.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QStackedWidget \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qstackedwidget.h \
+		ui/StationTreeWidget.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QTreeWidget \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtreewidget.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtreeview.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractitemview.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractscrollarea.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qabstractitemmodel.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qitemselectionmodel.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractitemdelegate.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qstyleoption.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractspinbox.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qvalidator.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qregularexpression.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qicon.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qslider.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractslider.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qstyle.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtabbar.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtabwidget.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qrubberband.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtreewidgetitemiterator.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QTreeWidgetItem \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QPushButton \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qpushbutton.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractbutton.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QMenu \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qmenu.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qaction.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qactiongroup.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QInputDialog \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qinputdialog.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qlineedit.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtextcursor.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtextformat.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpen.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtextoption.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qdialog.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QMessageBox \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qmessagebox.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/QDragEnterEvent \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/QDropEvent \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMimeData \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmimedata.h \
+		ui/FlowEditorWidget.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QTabWidget \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QListWidget \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qlistwidget.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qlistview.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QLineEdit \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QFileDialog \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qfiledialog.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qdir.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qfileinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QFile \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QJsonDocument \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qjsondocument.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qjsonvalue.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QJsonObject \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qjsonobject.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QJsonArray \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qjsonarray.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/QDrag \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qdrag.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QApplication \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qapplication.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcoreapplication.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qeventloop.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qdesktopwidget.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qguiapplication.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qinputmethod.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QComboBox \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qcombobox.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMap \
+		core/StationGroupExecutor.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QObject \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMutex \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QList \
+		core/StationDef.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QString \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVariant \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QUuid \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/quuid.h \
+		core/AlarmDefs.h \
+		core/AtomicChannelTable.h \
+		core/PackMLStateMachine.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o MultiStationFlowEditor.o ui\MultiStationFlowEditor.cpp
+
+StationDashboardWidget.o: ui/StationDashboardWidget.cpp ui/StationDashboardWidget.h \
+		framework/MVC/BaseView.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QWidget \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qwidget.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtwidgetsglobal.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtguiglobal.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qglobal.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qconfig-bootstrapped.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qconfig.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtcore-config.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsystemdetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qprocessordetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcompilerdetection.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtypeinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsysinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlogging.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qflags.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbasicatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_bootstrap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qgenericatomic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_cxx11.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qatomic_msvc.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qglobalstatic.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmutex.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qnumeric.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qversiontagging.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtgui-config.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtwidgets-config.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qwindowdefs.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobjectdefs.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qnamespace.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobjectdefs_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qwindowdefs_win.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobject.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstring.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qchar.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbytearray.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qrefcount.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qarraydata.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringliteral.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringalgorithms.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringview.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringbuilder.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qalgorithms.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qiterator.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qhashfunctions.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qpair.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvector.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontainertools_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qpoint.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbytearraylist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringlist.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qregexp.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qstringmatcher.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcoreevent.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qscopedpointer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmetatype.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvarlengtharray.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontainerfwd.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qobject_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmargins.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpaintdevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qrect.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsize.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpalette.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qcolor.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qrgb.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qrgba64.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qbrush.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qmatrix.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpolygon.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qregion.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qdatastream.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qiodevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qline.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtransform.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpainterpath.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qimage.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpixelformat.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpixmap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qshareddata.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qhash.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qsharedpointer_impl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qfont.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qfontmetrics.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qfontinfo.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qsizepolicy.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qcursor.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qkeysequence.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qevent.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qvariant.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qmap.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qdebug.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtextstream.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qlocale.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qset.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qcontiguouscache.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qurl.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qurlquery.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qfile.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qfiledevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qvector2d.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtouchdevice.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVariant \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMap \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QTimer \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qtimer.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qbasictimer.h \
+		framework/MVC/StationModel.h \
+		framework/MVC/BaseModel.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QObject \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QMutex \
+		core/PackMLStateMachine.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QString \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QList \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/QVariantMap \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QVBoxLayout \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qboxlayout.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qlayout.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qlayoutitem.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qgridlayout.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QHBoxLayout \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QGridLayout \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QLabel \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qlabel.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qframe.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QPushButton \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qpushbutton.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractbutton.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qicon.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QLineEdit \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qlineedit.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtextcursor.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtextformat.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qpen.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qtextoption.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QGroupBox \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qgroupbox.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QProgressBar \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qprogressbar.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QComboBox \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qcombobox.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractitemdelegate.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qstyleoption.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractspinbox.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtGui/qvalidator.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qregularexpression.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qslider.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractslider.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qstyle.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtabbar.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qtabwidget.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qrubberband.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtCore/qabstractitemmodel.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QScrollArea \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qscrollarea.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qabstractscrollarea.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/QMessageBox \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qmessagebox.h \
+		C:/Qt/Qt5.14.0/5.14.0/mingw73_32/include/QtWidgets/qdialog.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o StationDashboardWidget.o ui\StationDashboardWidget.cpp
 
 FlowBaseNodeModel.o: ui/models/FlowBaseNodeModel.cpp ui/models/FlowBaseNodeModel.h \
 		libs/NodeEditor/include/nodes/NodeDataModel \
@@ -21896,9 +23363,6 @@ moc_Application.o: moc_Application.cpp
 moc_ThreadManager.o: moc_ThreadManager.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_ThreadManager.o moc_ThreadManager.cpp
 
-moc_MVCManager.o: moc_MVCManager.cpp 
-	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_MVCManager.o moc_MVCManager.cpp
-
 moc_BaseController.o: moc_BaseController.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_BaseController.o moc_BaseController.cpp
 
@@ -21907,6 +23371,15 @@ moc_BaseModel.o: moc_BaseModel.cpp
 
 moc_BaseView.o: moc_BaseView.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_BaseView.o moc_BaseView.cpp
+
+moc_StationModel.o: moc_StationModel.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_StationModel.o moc_StationModel.cpp
+
+moc_StationController.o: moc_StationController.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_StationController.o moc_StationController.cpp
+
+moc_MVCManager.o: moc_MVCManager.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_MVCManager.o moc_MVCManager.cpp
 
 moc_ServiceBus.o: moc_ServiceBus.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_ServiceBus.o moc_ServiceBus.cpp
@@ -21956,6 +23429,9 @@ moc_TriggerManager.o: moc_TriggerManager.cpp
 moc_TaskEngineService.o: moc_TaskEngineService.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_TaskEngineService.o moc_TaskEngineService.cpp
 
+moc_CommandRouter.o: moc_CommandRouter.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_CommandRouter.o moc_CommandRouter.cpp
+
 moc_OscilloscopeWidget.o: moc_OscilloscopeWidget.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_OscilloscopeWidget.o moc_OscilloscopeWidget.cpp
 
@@ -21970,6 +23446,15 @@ moc_DebugTerminal.o: moc_DebugTerminal.cpp
 
 moc_FlowEditorWidget.o: moc_FlowEditorWidget.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_FlowEditorWidget.o moc_FlowEditorWidget.cpp
+
+moc_StationTreeWidget.o: moc_StationTreeWidget.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_StationTreeWidget.o moc_StationTreeWidget.cpp
+
+moc_MultiStationFlowEditor.o: moc_MultiStationFlowEditor.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_MultiStationFlowEditor.o moc_MultiStationFlowEditor.cpp
+
+moc_StationDashboardWidget.o: moc_StationDashboardWidget.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_StationDashboardWidget.o moc_StationDashboardWidget.cpp
 
 moc_FlowBaseNodeModel.o: moc_FlowBaseNodeModel.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_FlowBaseNodeModel.o moc_FlowBaseNodeModel.cpp
@@ -22024,9 +23509,6 @@ moc_AlarmPanelWidget.o: moc_AlarmPanelWidget.cpp
 
 moc_RecipeEditorWidget.o: moc_RecipeEditorWidget.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_RecipeEditorWidget.o moc_RecipeEditorWidget.cpp
-
-moc_StationDashboardWidget.o: moc_StationDashboardWidget.cpp 
-	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_StationDashboardWidget.o moc_StationDashboardWidget.cpp
 
 moc_StationConfigDialog.o: moc_StationConfigDialog.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_StationConfigDialog.o moc_StationConfigDialog.cpp

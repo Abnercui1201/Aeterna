@@ -32,6 +32,8 @@ public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
 
+    bool isInitialized() const { return m_initialized; }
+
 private slots:
     void on_btnEnable_clicked();
     void on_btnDisable_clicked();
@@ -100,5 +102,6 @@ private:
     QComboBox* m_engineCombo = nullptr;
     QLabel* m_engineStatusLabel = nullptr;
     QString m_currentEngineName;
+    bool m_initialized = false;
 };
 #endif // MAINWINDOW_H

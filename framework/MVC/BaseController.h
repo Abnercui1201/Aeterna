@@ -210,9 +210,11 @@ private slots:
      */
     void onTimerTimeout(int timerId);
 
-private:
+protected:
     BaseModel* m_model;                                    ///< 数据模型
     BaseView* m_view;                                      ///< 视图
+
+private:
     ThreadManager* m_threadManager;                        ///< 线程管理器
     QMap<int, QTimer*> m_timers;                           ///< 定时器映射
     QMap<int, std::function<void()>> m_timerTasks;         ///< 定时任务映射

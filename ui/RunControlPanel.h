@@ -154,17 +154,15 @@ private:
         if (m_comboStation->currentText().isEmpty()) return;
         QString station = m_comboStation->currentText();
 
-        StationStateManager* mgr = m_executor->stationManager(station);
-        if (!mgr) return;
-
+        PackMLState state = m_executor->getState();
         PackMLStateMachine sm;
-        QString stateStr = sm.stateToString(mgr->getState());
+        QString stateStr = QString(sm.stateToString(state));
 
-        if (mgr->isExecuting()) {
+        if (m_executor->isExecuting()) {
             m_labelStatus->setText(QString("运行中 - %1").arg(stateStr));
             m_labelStatus->setStyleSheet("font-size:14px; font-weight:bold; padding:4px; background:#2068a0; color:white;");
             m_btnPause->setText("⏸ 暂停");
-        } else if (mgr->isInSuspendMode()) {
+        } else if (m_executor->isInSuspendMode()) {
             m_labelStatus->setText(QString("暂停 - %1").arg(stateStr));
             m_labelStatus->setStyleSheet("font-size:14px; font-weight:bold; padding:4px; background:#a08030; color:white;");
             m_btnPause->setText("▶ 继续");

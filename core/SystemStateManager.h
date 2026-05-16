@@ -7,6 +7,7 @@
 #include <atomic>
 #include "SystemState.h"
 #include "core/PackMLStateMachine.h"
+#include "core/AlarmDefs.h"
 
 class SystemStateManager : public QObject {
     Q_OBJECT
@@ -27,6 +28,7 @@ public:
     void unhold() { m_stateMachine.transition(PackMLCommand::Unhold); }
     void suspend() { m_stateMachine.transition(PackMLCommand::Suspend); }
     void unsuspend() { m_stateMachine.transition(PackMLCommand::Unsuspend); }
+    bool transition(PackMLCommand cmd) { return m_stateMachine.transition(cmd); }
 
     void setMode(SystemMode mode);
     bool canTransition(SystemState target) const;
@@ -38,10 +40,20 @@ public:
     bool isRunning() const { return m_stateMachine.isRunning(); }
     bool isSuspended() const { return m_stateMachine.isSuspended(); }
 
+    void handleStationAlarm(const QString& stationName, int code, const QString& message, AlarmLevel level);
+    void handleStationAlarmCleared(const QString& stationName, int code);
+
 signals:
     void stateChanged(SystemState newState, SystemState oldState);
     void modeChanged(SystemMode newMode, SystemMode oldMode);
     void commandReceived(const QString& command);
+    void systemAlarmRaised(const QString& stationName, int code, const QString& message, AlarmLevel level);
+    void systemAlarmCleared(const QString& stationName, int code);
+    void alarmPropagationReceived(const QString& stationName, int code, const QString& message, AlarmLevel level);
+
+public slots:
+    void onStationAlarm(const QString& stationName, int code, const QString& message, AlarmLevel level);
+    void onStationAlarmCleared(const QString& stationName, int code);
 
 private:
     SystemStateManager(QObject* parent = nullptr);

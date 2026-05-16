@@ -1,5 +1,6 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
+#include "framework/Core/Application.h"
 #include "configmanager.h"
 #include "ui/OscilloscopeWidget.h"
 #include "ui/StepQueueWidget.h"
@@ -25,16 +26,21 @@
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
+    , m_initialized(false)
 {
     ui->setupUi(this);
 
-    // 1. Initialize Log Handler (Standard singleton access)
-    LogHandler::getInstance()->start();
+    // 1. Initialize Application (Service Provider)
+    Application* app = Application::getInstance(qApp);
+    if (!app->init("config.json")) {
+        qCritical() << "Application initialization failed";
+        return;
+    }
 
-    // 2. Initialize Simulation Engine
-    m_simEngine = new SimulationEngine(this);
-    ServiceBus::instance().registerService("SimulationEngine", m_simEngine);
-
+    // 2. Get services from ServiceBus
+    auto& bus = ServiceBus::instance();
+    m_simEngine = bus.getService<SimulationEngine>("SimulationEngine");
+    
     // 3. Create Widgets
     m_scopeManager = new OscilloscopeManager(this);
     m_scopeWidget = new OscilloscopeWidget(this);
@@ -44,7 +50,7 @@ MainWindow::MainWindow(QWidget *parent)
     m_flowEditorWidget = new FlowEditorWidget(this);
     m_debugTerminal = new DebugTerminal(this);
 
-    // 5. Create Engine Selector UI
+    // 4. Create Engine Selector UI
     auto tabWidget = new QTabWidget(this);
     
     auto engineBar = new QWidget(this);
@@ -134,6 +140,9 @@ MainWindow::MainWindow(QWidget *parent)
     initEngineSelector();
     registerDefaultEngines();
     updateEngineStatus();
+
+    // Mark as initialized
+    m_initialized = true;
 }
 
 MainWindow::~MainWindow()
