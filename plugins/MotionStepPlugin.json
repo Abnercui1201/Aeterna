@@ -1,0 +1,14 @@
+{
+    "name": "MotionStepPlugin",
+    "version": "1.0.0",
+    "author": "Aeterna Team",
+    "description": "Provides motion control steps including MoveAbs, MoveRel, LineInterp, ArcInterp, Wait, and IOOutput",
+    "steps": [
+        "MoveAbs",
+        "MoveRel", 
+        "LineInterp",
+        "ArcInterp",
+        "Wait",
+        "IOOutput"
+    ]
+}

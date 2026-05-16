@@ -1,0 +1,51 @@
+{
+  "description": "卷绕机工站间通道连接",
+  "version": "1.0",
+  "connections": [
+    // ========== N 极侧工艺流 ==========
+    {"sourceStation": "Unwinding_N", "sourceChannel": "unwindReady",
+     "targetStation": "Tension_N",   "targetChannel": "unwindReady",
+     "mode": "Passthrough",
+     "description": "N放卷就绪 → N张力读取放卷就绪"},
+
+    {"sourceStation": "Tension_N",  "sourceChannel": "tensionStable",
+     "targetStation": "Weld_N",     "targetChannel": "tracSynced",
+     "mode": "DoubleHandshake",
+     "description": "N张力稳定 → N焊接可以启动"},
+
+    {"sourceStation": "Weld_N",     "sourceChannel": "weldDone",
+     "targetStation": "Winding",   "targetChannel": "weldDone",
+     "mode": "Passthrough",
+     "description": "N焊接完成 → 卷绕感知"},
+
+    {"sourceStation": "Weld_N",     "sourceChannel": "weldEnergyOK",
+     "targetStation": "Winding",   "targetChannel": "weldEnergyOK",
+     "mode": "Passthrough",
+     "description": "N焊接能量状态 → 卷绕记录"},
+
+    // ========== P 极侧工艺流 ==========
+    {"sourceStation": "Unwinding_P", "sourceChannel": "unwindReady",
+     "targetStation": "Tension_P",   "targetChannel": "unwindReady",
+     "mode": "Passthrough"},
+
+    {"sourceStation": "Tension_P",  "sourceChannel": "tensionStable",
+     "targetStation": "Weld_P",     "targetChannel": "tracSynced",
+     "mode": "DoubleHandshake"},
+
+    {"sourceStation": "Weld_P",     "sourceChannel": "weldDone",
+     "targetStation": "Winding",   "targetChannel": "weldDone_P",
+     "mode": "Passthrough"},
+
+    // ========== 卷绕 → 下料 ==========
+    {"sourceStation": "Winding",   "sourceChannel": "windDone",
+     "targetStation": "Unload",    "targetChannel": "windDone",
+     "mode": "DoubleHandshake",
+     "description": "卷绕完成 → 启动下料"},
+
+    // ========== 告警汇总（所有工站 → Master）==========
+    {"sourceStation": "*", "sourceChannel": "alarm",
+     "targetStation": "Master", "targetChannel": "alarmSummary",
+     "mode": "Passthrough",
+     "description": "所有工站告警汇总到Master"}
+  ]
+}

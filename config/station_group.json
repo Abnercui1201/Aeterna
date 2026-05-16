@@ -1,0 +1,218 @@
+{
+  "name": "WindingMachine",
+  "description": "锂电池卷绕机 - 3.0 双通道制片卷绕一体机",
+  "version": "1.0",
+  "stations": [
+    {
+      "stationName": "Unwinding_N",
+      "description": "N极片放卷",
+      "axes": [
+        {"name": "unwindAxis", "driver": "servo", "limits": [-10, 50]}
+      ],
+      "parameters": {
+        "unwindSpeed":    {"type": "double", "default": 30.0, "unit": "m/min"},
+        "unwindAccel":    {"type": "double", "default": 5.0,  "unit": "m/s²"},
+        "diameterMax":    {"type": "double", "default": 500,  "unit": "mm"},
+        "diameterMin":    {"type": "double", "default": 100,  "unit": "mm"},
+        "tensionSet":     {"type": "double", "default": 50,   "unit": "N"},
+        "kp":             {"type": "double", "default": 0.8},
+        "ki":             {"type": "double", "default": 0.05}
+      },
+      "channels": {
+        "outputs": [{"name": "unwindReady", "mode": "DoubleHandshake", "description": "放卷就绪通知下游"}],
+        "inputs":  [{"name": "startSignal", "mode": "DoubleHandshake", "description": "来自Master的启动信号"}]
+      },
+      "alarms": [
+        {"code": 3001, "level": "AlarmStop",   "message": "放卷轴断纸"},
+        {"code": 3002, "level": "AlarmNoStop", "message": "放卷直径过小"},
+        {"code": 3003, "level": "Warning",     "message": "放卷速度超限"}
+      ]
+    },
+    {
+      "stationName": "Unwinding_P",
+      "description": "P极片放卷",
+      "axes": [
+        {"name": "unwindAxis", "driver": "servo", "limits": [-10, 50]}
+      ],
+      "parameters": {
+        "unwindSpeed":    {"type": "double", "default": 30.0, "unit": "m/min"},
+        "unwindAccel":    {"type": "double", "default": 5.0,  "unit": "m/s²"},
+        "diameterMax":    {"type": "double", "default": 500,  "unit": "mm"},
+        "diameterMin":    {"type": "double", "default": 100,  "unit": "mm"},
+        "tensionSet":     {"type": "double", "default": 50,   "unit": "N"},
+        "kp":             {"type": "double", "default": 0.8},
+        "ki":             {"type": "double", "default": 0.05}
+      },
+      "channels": {
+        "outputs": [{"name": "unwindReady", "mode": "DoubleHandshake"}],
+        "inputs":  [{"name": "startSignal", "mode": "DoubleHandshake"}]
+      },
+      "alarms": [
+        {"code": 3001, "level": "AlarmStop",   "message": "放卷轴断纸"},
+        {"code": 3002, "level": "AlarmNoStop", "message": "放卷直径过小"}
+      ]
+    },
+    {
+      "stationName": "Tension_N",
+      "description": "N极张力闭环控制",
+      "axes": [
+        {"name": "dancerRoller", "driver": "servo", "limits": [0, 100]}
+      ],
+      "parameters": {
+        "tensionSet":     {"type": "double", "default": 50, "unit": "N"},
+        "kp":             {"type": "double", "default": 0.5},
+        "ki":             {"type": "double", "default": 0.02},
+        "kd":             {"type": "double", "default": 0.01},
+        "dancerPosSet":   {"type": "double", "default": 50, "unit": "%"}
+      },
+      "channels": {
+        "outputs": [{"name": "tensionStable", "mode": "DoubleHandshake"}],
+        "inputs":  [{"name": "unwindReady", "mode": "Passthrough"}]
+      },
+      "alarms": [
+        {"code": 2001, "level": "AlarmNoStop", "message": "张力波动过大"}
+      ]
+    },
+    {
+      "stationName": "Tension_P",
+      "description": "P极张力闭环控制",
+      "axes": [
+        {"name": "dancerRoller", "driver": "servo", "limits": [0, 100]}
+      ],
+      "parameters": {
+        "tensionSet":     {"type": "double", "default": 50, "unit": "N"},
+        "kp":             {"type": "double", "default": 0.5},
+        "ki":             {"type": "double", "default": 0.02},
+        "kd":             {"type": "double", "default": 0.01},
+        "dancerPosSet":   {"type": "double", "default": 50, "unit": "%"}
+      },
+      "channels": {
+        "outputs": [{"name": "tensionStable", "mode": "DoubleHandshake"}],
+        "inputs":  [{"name": "unwindReady", "mode": "Passthrough"}]
+      },
+      "alarms": [
+        {"code": 2001, "level": "AlarmNoStop", "message": "张力波动过大"}
+      ]
+    },
+    {
+      "stationName": "Weld_N",
+      "description": "N极超声波焊接",
+      "axes": [
+        {"name": "weldHead",      "driver": "servo",   "limits": [-10, 50]},
+        {"name": "weldCylinder",  "driver": "cylinder", "sensors": ["up", "down"]}
+      ],
+      "parameters": {
+        "weldPos":        {"type": "double", "default": 5.0,   "unit": "mm"},
+        "weldSpeed":      {"type": "double", "default": 20.0,  "unit": "mm/s"},
+        "weldEnergyMin":  {"type": "double", "default": 800,   "unit": "J"},
+        "weldEnergyMax":  {"type": "double", "default": 1200,  "unit": "J"},
+        "weldTime":       {"type": "double", "default": 0.3,   "unit": "s"},
+        "holdTime":       {"type": "double", "default": 0.5,   "unit": "s"}
+      },
+      "channels": {
+        "outputs": [
+          {"name": "weldDone",      "mode": "DoubleHandshake"},
+          {"name": "weldEnergyOK",  "mode": "Passthrough"}
+        ],
+        "inputs": [
+          {"name": "partReady", "mode": "DoubleHandshake"},
+          {"name": "tracSynced","mode": "Passthrough"}
+        ]
+      },
+      "alarms": [
+        {"code": 1001, "level": "AlarmNoStop", "message": "焊接能量过低"},
+        {"code": 1002, "level": "AlarmNoStop", "message": "焊接能量过高"},
+        {"code": 1003, "level": "AlarmStop",   "message": "焊机通信超时"},
+        {"code": 1004, "level": "Warning",     "message": "焊接压头未到位"}
+      ]
+    },
+    {
+      "stationName": "Weld_P",
+      "description": "P极超声波焊接",
+      "axes": [
+        {"name": "weldHead",      "driver": "servo",   "limits": [-10, 50]},
+        {"name": "weldCylinder",  "driver": "cylinder", "sensors": ["up", "down"]}
+      ],
+      "parameters": {
+        "weldPos":        {"type": "double", "default": 5.0,   "unit": "mm"},
+        "weldSpeed":      {"type": "double", "default": 20.0,  "unit": "mm/s"},
+        "weldEnergyMin":  {"type": "double", "default": 800,   "unit": "J"},
+        "weldEnergyMax":  {"type": "double", "default": 1200,  "unit": "J"},
+        "weldTime":       {"type": "double", "default": 0.3,   "unit": "s"},
+        "holdTime":       {"type": "double", "default": 0.5,   "unit": "s"}
+      },
+      "channels": {
+        "outputs": [
+          {"name": "weldDone",      "mode": "DoubleHandshake"},
+          {"name": "weldEnergyOK",  "mode": "Passthrough"}
+        ],
+        "inputs": [
+          {"name": "partReady", "mode": "DoubleHandshake"},
+          {"name": "tracSynced","mode": "Passthrough"}
+        ]
+      },
+      "alarms": [
+        {"code": 1001, "level": "AlarmNoStop", "message": "焊接能量过低"},
+        {"code": 1002, "level": "AlarmNoStop", "message": "焊接能量过高"},
+        {"code": 1003, "level": "AlarmStop",   "message": "焊机通信超时"}
+      ]
+    },
+    {
+      "stationName": "Winding",
+      "description": "电芯卷绕",
+      "axes": [
+        {"name": "windAxis",    "driver": "servo",   "limits": [0, 500]},
+        {"name": "pinchRoller", "driver": "cylinder", "sensors": ["clamp", "release"]},
+        {"name": "cutKnife",    "driver": "cylinder", "sensors": ["retract", "extend"]}
+      ],
+      "parameters": {
+        "windSpeed":      {"type": "double", "default": 20.0, "unit": "m/min"},
+        "windLength":     {"type": "double", "default": 5000, "unit": "mm"},
+        "windAccel":      {"type": "double", "default": 10.0, "unit": "m/s²"},
+        "windTension":    {"type": "double", "default": 30,   "unit": "N"},
+        "clampTime":      {"type": "double", "default": 0.5,  "unit": "s"},
+        "cutDelay":       {"type": "double", "default": 0.2,  "unit": "s"},
+        "bufferWaitTime": {"type": "double", "default": 2.0,  "unit": "s"}
+      },
+      "channels": {
+        "outputs": [
+          {"name": "windDone",  "mode": "DoubleHandshake"},
+          {"name": "windReady", "mode": "Passthrough"}
+        ],
+        "inputs": [
+          {"name": "weldDone", "mode": "Passthrough"},
+          {"name": "etsDone",  "mode": "Passthrough"},
+          {"name": "tapeDone", "mode": "Passthrough"}
+        ]
+      },
+      "alarms": [
+        {"code": 2001, "level": "AlarmStop",   "message": "卷绕轴断带"},
+        {"code": 2002, "level": "AlarmNoStop", "message": "卷径异常"},
+        {"code": 2003, "level": "AlarmNoStop", "message": "卷绕张力异常"}
+      ]
+    },
+    {
+      "stationName": "Unload",
+      "description": "电芯下料",
+      "axes": [
+        {"name": "transferAxis", "driver": "servo", "limits": [0, 500]},
+        {"name": "gripper",      "driver": "cylinder", "sensors": ["open", "close"]},
+        {"name": "liftAxis",     "driver": "cylinder", "sensors": ["up", "down"]}
+      ],
+      "parameters": {
+        "transferSpeed":  {"type": "double", "default": 50.0, "unit": "mm/s"},
+        "gripForce":      {"type": "double", "default": 0.4,  "unit": "MPa"},
+        "waitTime":       {"type": "double", "default": 1.0,  "unit": "s"},
+        "liftUpTime":     {"type": "double", "default": 0.8,  "unit": "s"}
+      },
+      "channels": {
+        "outputs": [{"name": "unloadDone", "mode": "DoubleHandshake"}],
+        "inputs":  [{"name": "windDone",   "mode": "DoubleHandshake"}]
+      },
+      "alarms": [
+        {"code": 5001, "level": "AlarmNoStop", "message": "下料取料失败"},
+        {"code": 5002, "level": "AlarmStop",   "message": "下料卡料"}
+      ]
+    }
+  ]
+}

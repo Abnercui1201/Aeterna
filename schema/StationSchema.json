@@ -1,0 +1,108 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "schema/StationSchema.json",
+  "title": "工站定义",
+  "description": "每个工站的完整声明：硬件资源、IO映射、工艺参数、通道接口、告警定义",
+  "type": "object",
+  "required": ["stationName", "parameters"],
+
+  "properties": {
+    "stationName": {
+      "type": "string",
+      "description": "工站唯一名称，如 Weld_N、Tape_P_1、Winding"
+    },
+    "description": {
+      "type": "string",
+      "description": "工站功能描述"
+    },
+
+    "axes": {
+      "type": "array",
+      "description": "硬件轴/气缸声明",
+      "items": {
+        "type": "object",
+        "required": ["name", "driver"],
+        "properties": {
+          "name":    { "type": "string" },
+          "driver":  { "type": "string", "enum": ["servo", "stepper", "cylinder", "encoder"] },
+          "limits":  { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+          "sensors": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+
+    "io": {
+      "type": "object",
+      "description": "物理 IO 映射",
+      "properties": {
+        "di": { "type": "object", "properties": {
+          "port": { "type": "string" }, "mask": { "type": "string" } } },
+        "do": { "type": "object", "properties": {
+          "port": { "type": "string" }, "mask": { "type": "string" } } },
+        "ai": { "type": "object", "properties": {
+          "channel": { "type": "string" }, "indices": { "type": "array", "items": { "type": "integer" } } } },
+        "ao": { "type": "object", "properties": {
+          "channel": { "type": "string" }, "indices": { "type": "array", "items": { "type": "integer" } } } }
+      }
+    },
+
+    "parameters": {
+      "type": "object",
+      "description": "工艺参数表（配方驱动）",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["type", "default"],
+        "properties": {
+          "type":    { "type": "string", "enum": ["double", "int", "bool", "string"] },
+          "default": {},
+          "unit":    { "type": "string" },
+          "min":     { "type": "number" },
+          "max":     { "type": "number" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+
+    "channels": {
+      "type": "object",
+      "description": "通道接口（与其他工站通信）",
+      "properties": {
+        "inputs": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/ChannelDef" }
+        },
+        "outputs": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/ChannelDef" }
+        }
+      }
+    },
+
+    "alarms": {
+      "type": "array",
+      "description": "告警定义",
+      "items": {
+        "type": "object",
+        "required": ["code", "level", "message"],
+        "properties": {
+          "code":    { "type": "integer" },
+          "level":   { "type": "string", "enum": ["Notice", "Warning", "AlarmNoStop", "AlarmStop"] },
+          "message": { "type": "string" }
+        }
+      }
+    }
+  },
+
+  "definitions": {
+    "ChannelDef": {
+      "type": "object",
+      "required": ["name", "mode"],
+      "properties": {
+        "name":        { "type": "string" },
+        "mode":        { "type": "string", "enum": ["Passthrough", "DoubleHandshake", "Queue", "RequestResponse"] },
+        "dataType":    { "type": "string", "enum": ["bool", "int", "double", "pos3d"] },
+        "description": { "type": "string" }
+      }
+    }
+  }
+}

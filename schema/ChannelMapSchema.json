@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "schema/ChannelMapSchema.json",
+  "title": "通道连接表",
+  "description": "声明工站之间的数据通道连接关系，StationGroupExecutor 据此自动建立 AtomicChannelTable 路由",
+  "type": "object",
+  "required": ["connections"],
+
+  "properties": {
+    "connections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["sourceStation", "sourceChannel", "targetStation", "targetChannel", "mode"],
+        "properties": {
+          "sourceStation": {
+            "type": "string",
+            "description": "源工站名称，'*' 表示广播到所有工站"
+          },
+          "sourceChannel": {
+            "type": "string",
+            "description": "源工站的输出通道名"
+          },
+          "targetStation": {
+            "type": "string",
+            "description": "目标工站名称，'*' 表示所有工站接收"
+          },
+          "targetChannel": {
+            "type": "string",
+            "description": "目标工站的输入通道名"
+          },
+          "mode": {
+            "type": "string",
+            "enum": ["Passthrough", "DoubleHandshake", "Queue"],
+            "description": "通信模式"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

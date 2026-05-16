@@ -1,0 +1,103 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "schema/FlowGraphSchema.json",
+  "title": "工艺流程图",
+  "description": "单个工站的流程图定义，由 FlowEditor 生成和编辑",
+  "type": "object",
+  "required": ["name", "nodes"],
+
+  "properties": {
+    "name": { "type": "string", "description": "流程图名称" },
+    "stationName": { "type": "string", "description": "所属工站" },
+    "description": { "type": "string" },
+
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "caption"],
+        "properties": {
+          "id":         { "type": "string", "description": "节点唯一ID，如 'node_001'" },
+          "type":       { "type": "string", "description": "节点类型: MoveAbs/MoveRel/Jog/WaitTime/Script/..." },
+          "caption":    { "type": "string", "description": "节点显示名称" },
+          "category":   { "type": "string", "description": "分组: Motion/IO/Sensor/Logic/Loop/Script" },
+
+          "inputs": {
+            "type": "array",
+            "description": "输入端口定义（仅 ScriptNode 有此字段）",
+            "items": { "$ref": "#/definitions/PortDef" }
+          },
+          "outputs": {
+            "type": "array",
+            "description": "输出端口定义（仅 ScriptNode 有此字段）",
+            "items": { "$ref": "#/definitions/PortDef" }
+          },
+
+          "params": {
+            "type": "object",
+            "description": "节点参数键值对",
+            "additionalProperties": {
+              "oneOf": [
+                { "type": "string" },
+                { "type": "number" },
+                { "type": "boolean" },
+                { "type": "array" }
+              ]
+            }
+          },
+
+          "script": {
+            "type": "string",
+            "description": "脚本代码（仅 ScriptNode）"
+          },
+
+          "persist": {
+            "type": "array",
+            "description": "持久变量声明（仅 ScriptNode）",
+            "items": { "$ref": "#/definitions/VarDecl" }
+          },
+
+          "posX": { "type": "number" },
+          "posY": { "type": "number" }
+        }
+      }
+    },
+
+    "connections": {
+      "type": "array",
+      "description": "节点连线",
+      "items": {
+        "type": "object",
+        "required": ["sourceId", "sourcePort", "targetId", "targetPort"],
+        "properties": {
+          "sourceId":   { "type": "string" },
+          "sourcePort": { "type": "string" },
+          "targetId":   { "type": "string" },
+          "targetPort": { "type": "string" }
+        }
+      }
+    }
+  },
+
+  "definitions": {
+    "PortDef": {
+      "type": "object",
+      "required": ["name", "type"],
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["bool", "int", "double", "string"] },
+        "description": { "type": "string" }
+      }
+    },
+    "VarDecl": {
+      "type": "object",
+      "required": ["name", "type"],
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["bool", "int", "double", "string"] },
+        "default": {},
+        "description": { "type": "string" }
+      }
+    }
+  }
+}
